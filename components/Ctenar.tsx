@@ -27,6 +27,12 @@ const rezimy: { id: Rezim; label: string }[] = [
   { id: 'souvisly', label: 'Souvislý text' },
 ];
 
+/**
+ * Jost sráží mezeru za ď a ť („Buď vůle“ vypadá jako jedno slovo), proto před ni
+ * přidáváme úzkou. Znak místo <span>, aby to fungovalo i v <option>.
+ */
+const nazev = (cast: Cast) => cast.title.replace(/([ďť]) /g, '$1\u202f ');
+
 /** **tučně** a *kurzíva* z datových souborů. */
 function renderText(text: string) {
   return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
@@ -101,7 +107,7 @@ export default function Ctenar({
             {dilo}, {cast.label.toLowerCase().replace(/ i+$/, (m) => m.toUpperCase())}
           </p>
           <h1 className="text-[clamp(38px,6.4vw,84px)] font-semibold leading-[1] tracking-[-0.02em] max-w-[13em]">
-            {cast.title}
+            {nazev(cast)}
           </h1>
         </div>
       </div>
@@ -118,7 +124,7 @@ export default function Ctenar({
             >
               {casti.map((c, i) => (
                 <option key={c.id} value={i}>
-                  {c.title}
+                  {nazev(c)}
                 </option>
               ))}
             </select>
@@ -132,7 +138,7 @@ export default function Ctenar({
                   aria-current={i === aktualni ? 'true' : undefined}
                   className="font-nadpis text-[19px] leading-[1.3] text-left cursor-pointer text-tlumena hover:text-cervena aria-[current=true]:text-cervena aria-[current=true]:font-semibold"
                 >
-                  {c.title}
+                  {nazev(c)}
                 </button>
               </li>
             ))}
@@ -183,7 +189,7 @@ export default function Ctenar({
           <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-5">
             {dalsi && (
               <button type="button" className="tlacitko" onClick={() => jdiNa(aktualni + 1)}>
-                Další: {dalsi.title}
+                Další: {nazev(dalsi)}
               </button>
             )}
             {predchozi && (
@@ -192,7 +198,7 @@ export default function Ctenar({
                 className="odkaz cursor-pointer text-left"
                 onClick={() => jdiNa(aktualni - 1)}
               >
-                Předchozí: {predchozi.title}
+                Předchozí: {nazev(predchozi)}
               </button>
             )}
           </div>
