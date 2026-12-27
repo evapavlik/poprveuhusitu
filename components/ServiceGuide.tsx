@@ -1,30 +1,24 @@
 import Link from "next/link";
-import FadeUp from "./FadeUp";
-import Section, { SectionLabel, NADPIS_2 } from "./Section";
+import Arkada from "./Arkada";
 
 const steps = [
   {
-    num: "00",
     title: "Než to začne",
     text: "Přijďte klidně o pár minut dřív. Sednout si můžete kamkoli – žádná místa nejsou rezervovaná a zadní lavice jsou úplně v pořádku. Zpěvník bývá v lavici nebo u vchodu.",
   },
   {
-    num: "01",
     title: "Příchod kněze",
     text: "Lidé povstanou na pozdrav. Nemusíte – nikdo vás nebude kárat. Kostel je místo úcty, ne disciplíny.",
   },
   {
-    num: "02",
     title: "Čtení a kázání",
-    text: "Čtení z Bible a evangelium. Pak kázání – srozumitelné, o tom, co žijeme dnes.",
+    text: "Čtení z Bible, poslední z evangelia. Pak kázání – výklad toho, co se právě četlo.",
   },
   {
-    num: "03",
     title: "Přijímání",
-    text: "Přijímání pod obojí – chléb i víno. Může přistoupit každý pokřtěný křesťan, bez ohledu na církev. Pokud pokřtění nejste, můžete zůstat sedět, nebo přijít pro požehnání.",
+    text: "Lidé postupně jdou dopředu. Kněz podává kousek chleba namočený ve víně. Zůstat sedět je úplně v pořádku.",
   },
   {
-    num: "04",
     title: "Závěr a oznámení",
     text: "Závěrečné požehnání a oznámení o dění ve sboru. Pak je prostor na rozhovor. Komunita začíná po bohoslužbě.",
   },
@@ -32,72 +26,51 @@ const steps = [
 
 export default function ServiceGuide() {
   return (
-    <Section id="pruvodce" tone="off-white" top="md" bottom="md" divider>
-      <FadeUp>
-        <SectionLabel>Průvodce první návštěvou</SectionLabel>
-      </FadeUp>
-      <FadeUp>
-        <h2 className={`${NADPIS_2} mb-3`}>
-          Jak to chodí
-          <br />
-          na bohoslužbě.
-        </h2>
-      </FadeUp>
-      <FadeUp>
-        <p className="text-[17px] font-light text-text-muted max-w-[520px] leading-[1.8] mb-12">
+    <section className="sekce" id="pruvodce">
+      <div className="obsah">
+        <h2 className="nadpis mb-5">Jak to chodí na bohoslužbě.</h2>
+        <p className="max-w-[34em] mb-12">
           Nemusíte nic vědět předem. Ale pokud chcete vědět, co vás čeká – tady je to
           jednoduše.
         </p>
-      </FadeUp>
 
-      {/* Pět karet vedle sebe vycházelo na 1024 px na ~180 px šířky s textem
-          13 px. Pět sloupců se proto zapíná až na xl. */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-        {steps.map((step, i) => (
-          <FadeUp key={step.num} delay={i * 70}>
-            <div className="h-full bg-white border border-border rounded-xl px-6 py-8">
-              <div className="font-cormorant text-[48px] font-semibold text-brick/25 leading-none mb-5">
-                {step.num}
+        {/* Oblouky na sebe navazují jako arkáda v chrámové lodi: jde se zleva doprava. */}
+        <ol className="grid grid-cols-1 gap-y-8 lg:grid-cols-5">
+          {steps.map((step, i) => (
+            <li
+              key={step.title}
+              className="grid grid-cols-[92px_1fr] gap-x-5 lg:block items-start"
+            >
+              <Arkada krok={i} className="block w-full h-auto" />
+              <div className="lg:pt-6 lg:pr-6">
+                <h3 className="podnadpis mb-2">{step.title}</h3>
+                <p className="text-[16px] leading-[1.6] text-tlumena">{step.text}</p>
               </div>
-              <h3 className="font-lora text-[17px] font-semibold mb-2">{step.title}</h3>
-              <p className="text-[15px] font-light leading-[1.7] text-text-muted">
-                {step.text}
-              </p>
-            </div>
-          </FadeUp>
-        ))}
-      </div>
+            </li>
+          ))}
+        </ol>
 
-      <FadeUp>
-        <div className="mt-10 bg-white border border-brick/15 rounded-xl px-7 py-8 max-w-[620px]">
-          <h3 className="font-lora text-[19px] font-semibold mb-2.5">
+        <div className="mt-16 lg:mt-20 grid grid-cols-1 lg:grid-cols-2 gap-x-20 gap-y-6 items-start">
+          <h3 className="text-[clamp(26px,3vw,38px)] font-semibold leading-[1.12]">
             Vezměte si průvodce s sebou
           </h3>
-          <p className="text-[15px] font-light leading-[1.75] text-text-muted mb-6">
-            Celá bohoslužba krok za krokem – u každého kroku je napsané, co se
-            právě děje a kdy se vstává. Otevřete si ji v mobilu přímo v lavici.
-            Nikdo si toho nevšimne.
-          </p>
-          <Link
-            href="/pruvodce"
-            className="bg-brick text-white font-jakarta text-sm font-semibold px-7 py-3.5 rounded-md no-underline inline-block hover:bg-brick-light hover:-translate-y-px transition-all duration-200"
-          >
-            Otevřít průvodce bohoslužbou
-          </Link>
+          <div>
+            <p className="max-w-[36em] mb-7">
+              Celá bohoslužba krok za krokem – u každého kroku je napsané, co se
+              právě děje a kdy se vstává. Otevřete si ji v mobilu přímo v lavici.
+              Nikdo si toho nevšimne.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
+              <Link href="/pruvodce" className="tlacitko">
+                Otevřít průvodce bohoslužbou
+              </Link>
+              <Link href="/otcenas" className="odkaz">
+                Přečíst výklad Otčenáše
+              </Link>
+            </div>
+          </div>
         </div>
-      </FadeUp>
-
-      <FadeUp>
-        <div className="mt-6">
-          <Link
-            href="/otcenas"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-sage no-underline hover:text-sage/80 transition-colors"
-          >
-            Výklad Otčenáše – podle patriarchy Kováře
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </FadeUp>
-    </Section>
+      </div>
+    </section>
   );
 }

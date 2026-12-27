@@ -1,17 +1,11 @@
-'use client';
-
-import { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { FindCongregationLink } from '@/components/FindCongregation';
+import Ctenar, { type Cast } from '@/components/Ctenar';
 
 // Data structure for all 7 petitions based on authentic Kovář text
-const prosby = [
+const prosby: Cast[] = [
   {
     id: 1,
     label: 'Oslovení',
     title: 'Otče náš, jenž jsi v nebesích',
-    titleEmphasis: 'v nebesích',
     deck: 'Že Ježíš nazýval Boha Otcem, je naprosto bezpečně dosvědčeno vzpomínkami svědků jeho života.',
     calmContent: [
       'Že Ježíš nazýval Boha Otcem, je naprosto bezpečně dosvědčeno vzpomínkami svědků Ježíšova života, jež se nám zachovaly v Evangeliích.',
@@ -43,7 +37,6 @@ const prosby = [
     id: 2,
     label: 'První prosba',
     title: 'Posvěť se jméno Tvé',
-    titleEmphasis: 'Tvé',
     deck: 'Ve starozákonním myšlení znamená jméno nějaké bytosti tu bytost samu. Boží jméno je Bůh sám.',
     calmContent: [
       'Těmto slovům porozumíme správně jen tehdy, jestliže je chápeme ve shodě s dobou a prostředím, v nichž vznikla. Zaznívá z nich způsob myšlení a cítění starozákonního, v němž byl Ježíš vychován.',
@@ -78,7 +71,6 @@ const prosby = [
     id: 3,
     label: 'Druhá prosba',
     title: 'Přijď království Tvé',
-    titleEmphasis: 'Tvé',
     deck: 'Když Ježíš mluvil o království Božím, nemínil žádné území, nýbrž duchovní skutečnost, že Bůh je králem.',
     calmContent: [
       'Ježíš tu své učedníky a tedy i nás naučil, abychom Boha prosili o příchod jeho království. Co rozuměl tím Božím královstvím?',
@@ -112,7 +104,6 @@ const prosby = [
     id: 4,
     label: 'Třetí prosba',
     title: 'Buď vůle Tvá jako v nebi, tak i na zemi',
-    titleEmphasis: 'Tvá',
     deck: 'Boží vůle má býti na zemi tak jako je v nebi. V nebi platí vůle Boží naprosto a dokonale.',
     calmContent: [
       'První skupina proseb modlitby Páně má ve znění Lukášově jen dvě prosby. Ve znění Matoušově má o jednu prosbu více. Tato třetí, jež je pouze u Matouše, zní: Buď vůle Tvá, jako v nebi, tak i na zemi.',
@@ -147,7 +138,6 @@ const prosby = [
     id: 5,
     label: 'Čtvrtá prosba',
     title: 'Chléb náš vezdejší dej nám dnes',
-    titleEmphasis: 'vezdejší',
     deck: 'Ježíš nás naučil prosit Boha nejen o statky duchovní, ale také o potřeby časné, o to, čeho potřebujeme k zachování života.',
     calmContent: [
       'Čtvrtou prosbou se začíná druhá skupina proseb modlitby Páně. Jestliže v prvé šlo o to, co se týká Boha, ale co si má i člověk přát splněno, jde v druhé o to, co se týká člověka, ale co člověk nemůže mít splněno bez Boha.',
@@ -182,7 +172,6 @@ const prosby = [
     id: 6,
     label: 'Pátá prosba',
     title: 'Odpusť nám naše viny',
-    titleEmphasis: 'viny',
     deck: 'Ježíšovi byl hřích věcí nesmírně vážnou. Hřích znamená totéž jako odchod syna od otce, odchod do ciziny.',
     calmContent: [
       'Nejdelší prosbou modlitby Páně je prosba pátá. V aramejštině, kterou mluvil Ježíš a ve které po prvé byl Otčenáš pronesen, byl pro hřích i vinu jeden a týž výraz.',
@@ -217,7 +206,6 @@ const prosby = [
     id: 7,
     label: 'Šestá a sedmá prosba',
     title: 'Neuvoď nás v pokušení, ale zbav nás od zlého',
-    titleEmphasis: 'pokušení',
     deck: 'V páté prosbě nás Ježíš naučil modlit se za odpuštění hříchu, kterých jsme se dopustili v minulosti. V této prosbě nás učí modlit se, abychom neupadli do hříchu v budoucnosti.',
     calmContent: [
       'Abychom těm slovům správně porozuměli, musíme je chápat tak, jak je chápali lidé v době a prostředí, v nichž vznikla. Řecké slovo *peirasmos* znamená zkoušku i pokušení.',
@@ -250,300 +238,16 @@ const prosby = [
   },
 ];
 
-// Helper function to render text with markdown-like formatting
-function renderText(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={i} className="text-stone-900 font-medium">{part.slice(2, -2)}</strong>;
-    }
-    if (part.startsWith('*') && part.endsWith('*')) {
-      return <em key={i} className="text-stone-500">{part.slice(1, -1)}</em>;
-    }
-    return part;
-  });
-}
-
-export default function OtcenasPage() {
-  const [mode, setMode] = useState<'calm' | 'mag'>('mag');
-  const [currentProsba, setCurrentProsba] = useState(0);
-
-  const goToProsba = (index: number) => {
-    setCurrentProsba(index);
-    requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
-    });
-  };
-
-  const prosba = prosby[currentProsba];
-
+export default function OtcenasClient() {
   return (
-    <div className="min-h-screen bg-[#FFFCF7] font-serif">
-      <style>{`
-        .mag-columns {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 2rem;
-        }
-        @media (min-width: 640px) {
-          .mag-columns {
-            grid-template-columns: 1fr 1fr;
-          }
-        }
-      `}</style>
-      {/* Header */}
-      <header className="sticky top-0 z-10 bg-[#FFFCF7] border-b border-stone-200 px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="text-sm text-stone-400 font-sans hover:text-stone-600 transition">
-          ← Zpět na hlavní stránku
-        </Link>
-        <div className="flex gap-1 bg-stone-100 rounded-full p-1">
-          <button
-            onClick={() => setMode('calm')}
-            className={`px-4 py-2 rounded-full text-sm font-sans transition ${
-              mode === 'calm' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500'
-            }`}
-          >
-            ☽ Kontemplativní
-          </button>
-          <button
-            onClick={() => setMode('mag')}
-            className={`px-4 py-2 rounded-full text-sm font-sans transition ${
-              mode === 'mag' ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500'
-            }`}
-          >
-            ◈ Magazín
-          </button>
-        </div>
-      </header>
-
-      {/* Progress dots */}
-      <div className="flex gap-2 justify-center py-6">
-        {prosby.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => goToProsba(i)}
-            className={`h-2 rounded-full transition-all ${
-              i === currentProsba ? 'w-6 bg-stone-700' : 'w-2 bg-stone-300'
-            }`}
-          />
-        ))}
-      </div>
-
-      {/* Author intro - shown on first petition */}
-      {currentProsba === 0 && (
-        <div className="max-w-[540px] mx-auto px-6 mb-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-[44px] h-[44px] rounded-full overflow-hidden shrink-0 ring-1 ring-[#4a7c6f]/30">
-              <Image
-                src="/frantisek-kovar.jpg"
-                alt="Portrét Dr. Františka Kováře"
-                width={400}
-                height={587}
-                className="w-full h-full object-cover object-top"
-                style={{
-                  filter: 'sepia(1) saturate(1.2) hue-rotate(-10deg) contrast(0.95) brightness(0.95)',
-                  mixBlendMode: 'multiply',
-                }}
-              />
-            </div>
-            <p className="text-sm font-medium font-sans tracking-wide" style={{ color: '#4a7c6f' }}>
-              Dr. František Kovář · 1888–1969 · třetí biskup-patriarcha
-            </p>
-          </div>
-          <p className="text-[15px] leading-[1.8] text-stone-500 font-sans">
-            Profesor Husovy bohoslovecké fakulty a překladatel Nového zákona z řečtiny do češtiny. Tento výklad Otčenáše napsal v roce 1952 pro studenty teologie.
-          </p>
-        </div>
-      )}
-
-      {/* Content */}
-      {mode === 'calm' ? (
-        // KONTEMPLATIVNÍ MÓD
-        <article className="max-w-[540px] mx-auto px-6 pb-12">
-          <p className="text-xs tracking-widest uppercase text-stone-400 font-sans text-center mb-8">
-            Výklad modlitby Páně · {prosba.label}
-          </p>
-          <h1 className="text-2xl text-stone-900 text-center mb-12 leading-relaxed">
-            {prosba.title}
-          </h1>
-
-          <div className="text-lg text-stone-600 leading-loose space-y-7">
-            {prosba.calmContent.map((paragraph, i) => (
-              <p key={i}>{renderText(paragraph)}</p>
-            ))}
-          </div>
-
-          {prosba.quote && (
-            <blockquote className="my-10 text-center px-4">
-              <p className="text-xl italic text-stone-500 leading-relaxed mb-3">
-                {prosba.quote.text}
-              </p>
-              <footer className="text-sm text-stone-400 font-sans">
-                – {prosba.quote.author}
-              </footer>
-            </blockquote>
-          )}
-
-          <div className="mt-16 pt-8 text-center">
-            <p className="text-xs tracking-widest uppercase text-stone-400 font-sans mb-4">
-              Kovářova myšlenka
-            </p>
-            <p className="text-xl italic text-stone-700 leading-relaxed">
-              {prosba.reflection}
-            </p>
-          </div>
-        </article>
-      ) : (
-        // MAGAZÍNOVÝ MÓD
-        <article className="max-w-[700px] mx-auto px-6 pb-12">
-          {/* Header - only bottom black line like original */}
-          <div 
-            className="py-6 mb-8"
-            style={{ borderBottom: '3px solid #1c1917' }}
-          >
-            <p className="text-xs tracking-widest uppercase text-[#4a7c6f] font-sans font-medium mb-4">
-              Modlitba Páně · {prosba.label}
-            </p>
-            <h1 className="text-4xl text-stone-900 leading-tight tracking-tight" style={{ fontSize: '38px' }}>
-              {prosba.title.split(prosba.titleEmphasis)[0]}
-              <em className="font-normal">{prosba.titleEmphasis}</em>
-              {prosba.title.split(prosba.titleEmphasis)[1] || ''}
-            </h1>
-            <p className="text-lg text-stone-600 mt-4 leading-relaxed">
-              {prosba.deck}
-            </p>
-          </div>
-
-          {/* Two columns - always two columns like the original widget */}
-          <div className="mag-columns">
-            {/* Column 1 - text + aside at bottom */}
-            <div className="text-[15px] text-stone-700 space-y-4" style={{ lineHeight: '1.75' }}>
-              {prosba.magCol1.map((paragraph, i) => (
-                <p key={i}>
-                  {i === 0 && (
-                    <span style={{ fontSize: '3.2rem', float: 'left', lineHeight: '0.85', paddingRight: '0.5rem', paddingTop: '0.2rem', fontWeight: 400, color: '#1c1917' }}>
-                      {paragraph.charAt(0)}
-                    </span>
-                  )}
-                  {i === 0 ? renderText(paragraph.slice(1)) : renderText(paragraph)}
-                </p>
-              ))}
-
-              {/* Aside in left column like original */}
-              {prosba.aside && (
-                <div 
-                  className="p-4 my-6"
-                  style={{ backgroundColor: '#eaf3f1', borderLeft: '3px solid #4a7c6f' }}
-                >
-                  <p className="text-[10px] tracking-widest uppercase text-[#4a7c6f] font-sans font-medium mb-1">
-                    {prosba.aside.label}
-                  </p>
-                  <p className="text-sm text-stone-700 leading-relaxed">
-                    {renderText(prosba.aside.text)}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            {/* Column 2 - text + quote + more text */}
-            <div className="text-[15px] text-stone-700 space-y-4" style={{ lineHeight: '1.75' }}>
-              {prosba.magCol2.map((paragraph, i) => (
-                <p key={i}>
-                  {i === 0 && (
-                    <span style={{ fontSize: '3.2rem', float: 'left', lineHeight: '0.85', paddingRight: '0.5rem', paddingTop: '0.2rem', fontWeight: 400, color: '#1c1917' }}>
-                      {paragraph.charAt(0)}
-                    </span>
-                  )}
-                  {i === 0 ? renderText(paragraph.slice(1)) : renderText(paragraph)}
-                </p>
-              ))}
-
-              {/* Pull-quote in right column like original */}
-              {prosba.quote && (
-                <div className="text-white p-5 my-6" style={{ backgroundColor: '#1c1917' }}>
-                  <p className="text-lg italic leading-relaxed" style={{ margin: 0 }}>
-                    {prosba.quote.text}
-                  </p>
-                  <footer className="text-xs mt-3 opacity-60 font-sans">
-                    {prosba.quote.author}
-                  </footer>
-                </div>
-              )}
-
-              {/* Box in left column for some prosba - move to condition check */}
-              {prosba.box && (
-                <div className="border-2 border-stone-900 p-4 my-6">
-                  <p className="text-[10px] tracking-widest uppercase text-stone-900 font-sans font-medium mb-2">
-                    {prosba.box.title}
-                  </p>
-                  <p className="text-sm text-stone-700 leading-relaxed">
-                    {renderText(prosba.box.text)}
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Footer */}
-          <div 
-            className="pt-6 mt-10"
-            style={{ borderTop: '3px solid #1c1917' }}
-          >
-            <p className="text-[10px] tracking-widest uppercase text-[#4a7c6f] font-sans font-medium mb-2">
-              Kovářova myšlenka
-            </p>
-            <p className="text-xl italic text-stone-900 leading-relaxed">
-              {prosba.reflection}
-            </p>
-          </div>
-        </article>
-      )}
-
-      {/* Navigation */}
-      <nav className="border-t border-stone-200 bg-white px-6 py-4 flex items-center justify-between">
-        <button
-          onClick={() => goToProsba(Math.max(0, currentProsba - 1))}
-          disabled={currentProsba === 0}
-          className="px-5 py-2.5 rounded-lg border border-stone-200 text-sm font-sans text-stone-500 disabled:opacity-30"
-        >
-          ← Předchozí
-        </button>
-        <span className="text-sm text-stone-400 font-sans">
-          {currentProsba + 1} / {prosby.length}
-        </span>
-        <button
-          onClick={() => goToProsba(Math.min(prosby.length - 1, currentProsba + 1))}
-          disabled={currentProsba === prosby.length - 1}
-          className="px-5 py-2.5 rounded-lg bg-stone-900 text-white text-sm font-sans disabled:opacity-30"
-        >
-          Další →
-        </button>
-      </nav>
-
-      {/* Cross-link to Království boží */}
-      <div className="text-center py-6 border-t border-stone-100">
-        <a
-          href="/kralovstvi-bozi"
-          className="text-sm font-sans text-[#4a7c6f] hover:text-[#4a7c6f]/70 transition no-underline"
-        >
-          Číst také: Království boží na zemi – Kovářův manifest z roku 1920 →
-        </a>
-      </div>
-
-      {/* Kam dál — stránka jinak končí v prázdnu */}
-      <div className="text-center py-8 px-6 border-t border-stone-100">
-        <p className="text-sm text-stone-500 font-sans leading-relaxed mb-4">
-          Tuhle modlitbu uslyšíte na každé bohoslužbě. Chcete se přijít podívat?
-        </p>
-        <FindCongregationLink variant="sage">
-          Najít sbor blízko vás
-        </FindCongregationLink>
-      </div>
-
-      {/* Source attribution */}
-      <footer className="text-center py-8 text-xs text-stone-400 font-sans">
-        Podle díla Dr. Františka Kováře „Výklad Otčenáše“ (1952)
-      </footer>
-    </div>
+    <Ctenar
+      casti={prosby}
+      dilo="Výklad Otčenáše"
+      autorRole="třetí biskup-patriarcha"
+      uvod="Profesor Husovy bohoslovecké fakulty a překladatel Nového zákona z řečtiny do češtiny. Tento výklad Otčenáše napsal v roce 1952 pro studenty teologie."
+      dalsiCteni={{ href: '/kralovstvi-bozi', label: 'Království boží na zemi, Kovářův manifest z roku 1920' }}
+      vyzva="Tuhle modlitbu uslyšíte na každé bohoslužbě. Chcete se přijít podívat?"
+      zdroj="Podle díla Dr. Františka Kováře „Výklad Otčenáše“ (1952)"
+    />
   );
 }

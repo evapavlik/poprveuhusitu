@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import FadeUp from "./FadeUp";
-import Section, { SectionLabel, NADPIS_2 } from "./Section";
 import { FindCongregationLink } from "./FindCongregation";
 
 const faqs: { q: string; a: ReactNode }[] = [
@@ -57,59 +55,56 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <Section id="otazky" tone="off-white" top="md" bottom="md" divider>
-      <FadeUp>
-        <SectionLabel>Časté otázky</SectionLabel>
-      </FadeUp>
-      <FadeUp>
-        <h2 className={`${NADPIS_2} mb-12 max-w-[560px]`}>Ptáte se – odpovídáme.</h2>
-      </FadeUp>
+    <section className="sekce bg-ruzova" id="otazky">
+      <div className="obsah grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-x-20 gap-y-8 items-start">
+        <h2 className="nadpis lg:sticky lg:top-[108px]">Časté otázky</h2>
 
-      <div className="max-w-[720px]">
-        {faqs.map((faq, i) => {
-          const isOpen = open === i;
-          return (
-            <FadeUp key={faq.q} delay={i * 50}>
-              <div className="border-b border-border">
-                <button
-                  id={`faq-tlacitko-${i}`}
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-odpoved-${i}`}
-                  className="w-full flex items-center justify-between py-6 text-left cursor-pointer bg-transparent border-none"
-                >
-                  <span className="font-lora text-[19px] font-semibold pr-8">
-                    {faq.q}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className={`text-brick text-xl shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-45" : ""
-                    }`}
+        <div>
+          {faqs.map((faq, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={faq.q} className="border-b-2 border-bila">
+                <h3>
+                  <button
+                    id={`faq-tlacitko-${i}`}
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-odpoved-${i}`}
+                    className="podnadpis w-full flex items-center justify-between gap-6 py-5 text-left cursor-pointer hover:text-cervena"
                   >
-                    +
-                  </span>
-                </button>
-                {/* grid-rows 0fr→1fr místo pevného max-h: neořízne ani delší odpověď */}
+                    {faq.q}
+                    {/* Půlkruh, který se otevřením překlopí. */}
+                    <svg
+                      viewBox="0 0 24 12"
+                      aria-hidden="true"
+                      className={`w-6 shrink-0 fill-cervena transition-transform duration-300 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    >
+                      <path d="M0 0a12 12 0 0 0 24 0Z" />
+                    </svg>
+                  </button>
+                </h3>
+                {/* grid-rows 0fr→1fr místo pevného max-h: neořízne ani delší odpověď.
+                    inert drží odkaz v zavřené odpovědi mimo dosah klávesnice. */}
                 <div
                   id={`faq-odpoved-${i}`}
                   role="region"
                   aria-labelledby={`faq-tlacitko-${i}`}
+                  inert={!isOpen}
                   className={`grid transition-all duration-300 ${
                     isOpen ? "grid-rows-[1fr] pb-6" : "grid-rows-[0fr]"
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="text-[15px] font-light leading-[1.8] text-text-muted">
-                      {faq.a}
-                    </div>
+                    <div className="max-w-[38em]">{faq.a}</div>
                   </div>
                 </div>
               </div>
-            </FadeUp>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

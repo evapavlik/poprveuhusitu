@@ -1,71 +1,28 @@
-import FadeUp from "./FadeUp";
-import Section, { SectionLabel, NADPIS_1 } from "./Section";
-
-const pillars = [
-  {
-    num: "01",
-    title: "Svoboda svědomí",
-    text: "Věříme, že víra je osobní cesta – ne soubor pravidel, která musíte přijmout celá. Pochybnosti nepotlačujeme. Karel Farský napsal, že víra a věda si neodporují. To platí od roku 1920 dodnes.",
-  },
-  {
-    num: "02",
-    title: "Otevřené přijímání",
-    text: "K přijímání může přistoupit každý pokřtěný křesťan – bez ohledu na to, ke které církvi patří. V mnoha církvích to možné není.",
-  },
-  {
-    num: "03",
-    title: "Živé kázání",
-    text: "Bohoslužba se u nás koná v češtině od roku 1920. Kázání není výčet dogmat – je to rozhovor s tím, co nás trápí, raduje i bolí dnes.",
-  },
-  {
-    num: "04",
-    title: "Farářky i faráři",
-    text: "Ženy u nás slouží jako farářky od roku 1947 – dávno před většinou církví v Evropě. Naši duchovní žijí běžný život: mají rodiny, děti, partnerské vztahy. Celibát není podmínkou.",
-  },
-];
+import CirkevDnes from "./CirkevDnes";
 
 export default function WhoWeAre() {
   return (
-    <Section id="co-jsme" tone="white" top="lg" bottom="md">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-start">
-        <FadeUp>
-          <SectionLabel>Kdo jsme</SectionLabel>
-          <h2 className={`${NADPIS_1} mb-6`}>
-            Církev, která vznikla
-            <br />
-            spolu s <em className="italic text-brick">první republikou.</em>
-          </h2>
-          <p className="text-[17px] font-light leading-[1.8] text-text-muted mb-4">
-            Církev československá husitská je křesťanská církev, vyhlášená 11. ledna 1920
-            v chrámu sv. Mikuláše na Staroměstském náměstí v Praze. Hlásíme se k odkazu
-            mistra Jana Husa a k tradici české reformace. Od počátku klademe důraz
-            na svobodu svědomí a vědecké poznání.
-          </p>
-          <p className="text-[17px] font-light leading-[1.8] text-text-muted">
-            Nejsme uzavřená komunita – přicházejí k nám lidé různí:
-            hledající, pochybující i věřící, prostě jsme prostorem pro všechny.
-          </p>
-        </FadeUp>
-
-        <FadeUp>
-          {pillars.map((p) => (
-            <div
-              key={p.num}
-              className="py-6 border-b border-border first:border-t first:border-border"
-            >
-              <div className="flex items-start gap-4 mb-2">
-                <span className="font-cormorant text-[15px] text-brick font-semibold tracking-[0.1em] pt-[3px] shrink-0">
-                  {p.num}
-                </span>
-                <h3 className="font-lora text-[19px] font-semibold">{p.title}</h3>
-              </div>
-              <p className="text-[15px] font-light leading-[1.75] text-text-muted pl-0 sm:pl-10">
-                {p.text}
-              </p>
-            </div>
-          ))}
-        </FadeUp>
+    <section className="sekce pt-0!" id="co-jsme">
+      <div className="obsah">
+        <h2 className="nadpis max-w-[16em] mb-10 lg:mb-14 pt-8">
+          Církev, která vznikla spolu s první republikou.
+        </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+          <div className="space-y-5 max-w-[36em]">
+            <p>
+              Církev československá husitská je křesťanská církev, vyhlášená 11. ledna 1920
+              v chrámu sv. Mikuláše na Staroměstském náměstí v Praze. Hlásíme se k odkazu
+              mistra Jana Husa a k tradici české reformace. Od počátku klademe důraz
+              na svobodu svědomí a vědecké poznání.
+            </p>
+            <p>
+              Nejsme uzavřená komunita. Sedí tu vedle sebe lidé, kteří věří,
+              kteří pochybují, i ti, kdo přišli jen ze zvědavosti.
+            </p>
+          </div>
+          <CirkevDnes />
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

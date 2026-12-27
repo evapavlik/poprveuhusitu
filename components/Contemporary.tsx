@@ -1,6 +1,4 @@
-import FadeUp from "./FadeUp";
 import Link from "next/link";
-import Section, { SectionLabel, NADPIS_2 } from "./Section";
 
 const themes = [
   {
@@ -9,7 +7,7 @@ const themes = [
   },
   {
     title: "Odpuštění ve třech krocích",
-    text: "Farský chápal odpuštění trojmo: odpustit druhému, smířit se s ním, a pak smířit se se sebou. Psychologie, která předběhla dobu.",
+    text: "Farský to rozdělil do tří kroků: odpustit druhému, smířit se s ním, a pak smířit se se sebou. Psychologie, která předběhla dobu.",
   },
   {
     title: "Víra a věda společně",
@@ -17,82 +15,47 @@ const themes = [
   },
   {
     title: "Bez okázalosti",
-    text: "Farský trval na církvi bez okázalého bohatství. Jednoduchost, služba, přítomnost u těch, kdo trpí.",
+    text: "Farský trval na církvi bez okázalého bohatství. Skromnost, pomoc druhým, být nablízku, když je zle.",
   },
 ];
 
 export default function Contemporary() {
   return (
-    <Section id="dnes" tone="off-white" top="md" bottom="md" divider>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-start">
-        <div>
-          <FadeUp>
-            <SectionLabel>Proč dnes</SectionLabel>
-          </FadeUp>
-          <FadeUp>
-            <h2 className={`${NADPIS_2} mb-6`}>
-              Farského slova platí
-              <br />
-              i po sto letech.
-            </h2>
-          </FadeUp>
-          <FadeUp>
-            <p className="text-[17px] font-light leading-[1.8] text-text-muted mb-4">
+    <section className="sekce bg-ruzova" id="dnes">
+      <div className="obsah">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-20 gap-y-8 items-start mb-14 lg:mb-20">
+          <h2 className="nadpis">Farského slova platí i po sto letech.</h2>
+          <div className="space-y-5 max-w-[38em]">
+            <p>
               Farský psal o korupci, která rozkládá společnost. O stranickém
               kompromisnictví. O odpuštění jako radikálním činu. O solidaritě, která nesmí
               být jen rétorika. Čteme ho dnes – a je to jako číst dnešní noviny, jen s
               nadějí navíc.
             </p>
-          </FadeUp>
-          <FadeUp>
-            <p className="text-[17px] font-light leading-[1.8] text-text-muted mb-8">
+            <p>
               Husitská církev vždy věřila, že křesťanství není útočiště před světem. Je to
               výzva žít ve světě jinak.
             </p>
-          </FadeUp>
-          <FadeUp>
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="#kontakt"
-                className="bg-brick text-white font-jakarta text-sm font-semibold px-8 py-4 rounded-md no-underline inline-block hover:bg-brick-light hover:-translate-y-px transition-all duration-200"
-              >
-                Přijďte se přesvědčit
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-5 pt-3">
+              <a href="#kontakt" className="tlacitko">
+                Přij<span className="tracking-[0.07em]">ď</span>te se podívat
               </a>
-              <Link
-                href="/kralovstvi-bozi"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-sage no-underline hover:text-sage/80 transition-colors"
-              >
+              <Link href="/kralovstvi-bozi" className="odkaz">
                 Jak a proč církev vznikla
-                <span aria-hidden="true">→</span>
               </Link>
             </div>
-          </FadeUp>
+          </div>
         </div>
 
-        <FadeUp>
-          <div className="bg-sage-pale rounded-2xl p-8 md:p-10">
-            {themes.map((theme, i) => (
-              <div
-                key={theme.title}
-                className={`py-5 ${
-                  i === 0 ? "pt-0" : ""
-                } ${
-                  i === themes.length - 1
-                    ? "pb-0"
-                    : "border-b border-sage/15"
-                }`}
-              >
-                <h3 className="font-lora text-[19px] font-semibold text-sage mb-1.5">
-                  {theme.title}
-                </h3>
-                <p className="text-[15px] font-light leading-[1.75] text-text-muted">
-                  {theme.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </FadeUp>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-20 gap-y-10">
+          {themes.map((theme) => (
+            <li key={theme.title}>
+              <h3 className="podnadpis mb-2">{theme.title}</h3>
+              <p className="max-w-[38em]">{theme.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
-    </Section>
+    </section>
   );
 }
