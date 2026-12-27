@@ -136,12 +136,12 @@ export default function NearestCongregations() {
   }
 
   return (
-    <div className="max-w-[520px] mx-auto text-left">
-      <div className="bg-white border border-border rounded-xl px-6 py-6">
-        <h3 className="font-lora text-[17px] font-semibold mb-1.5">
-          Kde je to k vám nejblíž?
+    <div className="bg-bila text-vinova rounded-[28px] p-6 sm:p-9">
+      <div>
+        <h3 className="text-[28px] font-semibold leading-[1.15] mb-3">
+          Kde je to k vám nejblíž?
         </h3>
-        <p className="text-[13px] font-light leading-[1.7] text-text-muted mb-5">
+        <p className="text-[16px] text-tlumena mb-6">
           Najdeme tři nejbližší sbory. U každého pak uvidíte adresu, čas nedělní
           bohoslužby a telefon na faráře nebo farářku.
         </p>
@@ -150,15 +150,15 @@ export default function NearestCongregations() {
           type="button"
           onClick={pouzijPolohu}
           disabled={stav.typ === "hledam"}
-          className="w-full bg-brick text-white font-jakarta text-sm font-semibold px-6 py-3.5 rounded-md cursor-pointer border-none hover:bg-brick-light transition-colors duration-200 disabled:opacity-60"
+          className="tlacitko w-full"
         >
           {stav.typ === "hledam" ? "Hledám…" : "Použít moji polohu"}
         </button>
 
-        <form onSubmit={hledejMesto} className="mt-4">
+        <form onSubmit={hledejMesto} className="mt-6">
           <label
             htmlFor="mesto"
-            className="block text-[13px] font-medium text-text-muted mb-2"
+            className="block font-nadpis text-[17px] font-medium mb-2"
           >
             Nebo napište město
           </label>
@@ -170,12 +170,12 @@ export default function NearestCongregations() {
               onChange={(e) => setMesto(e.target.value)}
               placeholder="např. Kolín"
               autoComplete="address-level2"
-              className="flex-1 min-w-0 border border-border-strong rounded-md px-4 py-3 text-sm bg-white focus:outline-none focus:border-brick transition-colors"
+              className="flex-1 min-w-0 rounded-full border-2 border-vinova px-5 py-2.5 text-[17px] placeholder:text-tlumena"
             />
             <button
               type="submit"
               disabled={stav.typ === "hledam" || mesto.trim().length < 2}
-              className="shrink-0 bg-transparent text-text-muted font-jakarta text-sm font-medium px-5 py-3 border-[1.5px] border-border-strong rounded-md cursor-pointer hover:border-brick hover:text-brick transition-colors duration-200 disabled:opacity-40"
+              className="tlacitko shrink-0 bg-vinova!"
             >
               Najít
             </button>
@@ -185,37 +185,37 @@ export default function NearestCongregations() {
         {/* Výsledky i chyby ohlašuje čtečka, aniž by se na ně muselo přejít. */}
         <div aria-live="polite">
           {stav.typ === "chyba" && (
-            <p className="mt-5 text-[13px] leading-[1.7] text-brick">{stav.zprava}</p>
+            <p className="mt-5 text-[16px] text-cervena">{stav.zprava}</p>
           )}
 
           {stav.typ === "hotovo" && stav.sbory.length > 0 && (
-            <div className="mt-6 pt-5 border-t border-border">
-              <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-text-muted mb-4">
+            <div className="mt-9">
+              <p className="podnadpis mb-5">
                 Nejbližší sbory {stav.odkud}
               </p>
-              <ol className="list-none space-y-3">
+              <ol className="space-y-7">
                 {stav.sbory.map((s) => (
                   <li
                     key={s.detailUrl}
-                    className="border border-border rounded-lg px-4 py-3.5"
+                    className="border-t-2 border-ruzova pt-5"
                   >
                     <div className="flex items-baseline justify-between gap-3 mb-1">
-                      <span className="font-lora text-[15px] font-semibold">
+                      <span className="font-nadpis text-[20px] font-semibold leading-tight">
                         {s.nazev}
                       </span>
-                      <span className="shrink-0 text-[12px] text-sage font-medium">
+                      <span className="shrink-0 font-nadpis text-[17px] font-medium text-cervena">
                         {formatVzdalenost(s.km)}
                       </span>
                     </div>
-                    <p className="text-[13px] font-light text-text-muted leading-[1.6]">
+                    <p className="text-[16px] text-tlumena">
                       {s.ulice}
                       {s.ulice && s.mesto ? ", " : ""}
                       {s.mesto}
                     </p>
 
                     {s.detail?.bohosluzby && (
-                      <p className="mt-2 text-[13px] leading-[1.6] text-text">
-                        <span className="font-medium">Bohoslužby: </span>
+                      <p className="mt-2 text-[16px]">
+                        <span className="font-semibold">Bohoslužby: </span>
                         {zkratBohosluzby(s.detail.bohosluzby)}
                       </p>
                     )}
@@ -234,14 +234,14 @@ export default function NearestCongregations() {
                             /* aspectRatio: auto — jinak by prohlížeč držel poměr
                                z atributů výše a všechny fotky by srovnal na jeden. */
                             style={{ aspectRatio: "auto" }}
-                            className="h-14 w-auto rounded-md shrink-0 ring-1 ring-border"
+                            className="h-16 w-auto shrink-0"
                           />
                         )}
-                        <span className="text-[13px] leading-[1.5] text-text-muted">
-                          <span className="font-medium text-text">
+                        <span className="text-[16px] leading-[1.4] text-tlumena">
+                          <span className="font-semibold text-vinova">
                             {s.detail.duchovni.jmeno}
                           </span>
-                          <span className="block text-[12px]">
+                          <span className="block text-[15px]">
                             {s.detail.duchovni.role}
                           </span>
                         </span>
@@ -252,15 +252,14 @@ export default function NearestCongregations() {
                       href={s.detailUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-brick no-underline hover:text-brick-light transition-colors"
+                      className="odkaz mt-3 inline-block text-cervena"
                     >
                       Kontakt a mapa
-                      <span aria-hidden="true">→</span>
                     </a>
                   </li>
                 ))}
               </ol>
-              <p className="mt-4 text-[12px] font-light leading-[1.7] text-text-muted">
+              <p className="mt-7 text-[15px] text-tlumena">
                 Vzdálenost je vzdušnou čarou. Uvedená adresa je kontaktní –
                 bohoslužba někdy bývá jinde ve městě. Údaje i fotografie
                 pocházejí z oficiálního adresáře CČSH.
@@ -271,11 +270,8 @@ export default function NearestCongregations() {
       </div>
 
       {/* Ruční cesta zůstává — pro toho, komu hledání nevyjde nebo mu nevěří. */}
-      <details className="mt-4 group">
-        <summary className="cursor-pointer text-[13px] font-medium text-text-muted hover:text-brick transition-colors list-none flex items-center gap-2">
-          <span aria-hidden="true" className="text-brick transition-transform group-open:rotate-45">
-            +
-          </span>
+      <details className="mt-7">
+        <summary className="cursor-pointer font-nadpis text-[17px] font-medium">
           Raději si projdu celý seznam sám
         </summary>
         <FindCongregationSteps className="mt-4" />

@@ -1,3 +1,5 @@
+import Kalich from "./Kalich";
+
 /**
  * Web se typicky posílá lidem, kteří o CČSH nikdy neslyšeli a nevědí, co vyznává.
  * Hero proto musí hned odpovědět „co je to za církev a čím se liší“ – ne lákat
@@ -27,60 +29,53 @@ const odlisnosti = [
 
 export default function Hero() {
   return (
-    <section className="px-6 md:px-12 pt-28 pb-20 md:pt-32 md:pb-24 bg-off-white">
-      <div className="max-w-[1180px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 lg:items-center">
-        <div>
-          <div className="inline-flex items-center gap-2.5 bg-brick-pale text-brick text-xs font-semibold tracking-[0.12em] uppercase px-4 py-2 rounded-full mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-brick shrink-0" />
-            Církev československá husitská
+    <section className="pt-[68px]">
+      <div className="bg-cervena text-bila overflow-hidden">
+        <div className="obsah grid grid-cols-1 md:grid-cols-[1fr_auto] gap-x-10 lg:gap-x-20">
+          <div className="pt-12 pb-12 lg:pt-16 lg:pb-16">
+            {/* Název církve stojí na první obrazovce jen tady: lišta pojmenovává
+                web a perex už mluví ke čtenáři. */}
+            <div className="mb-7">
+              <p className="podnadpis">Církev československá husitská</p>
+              <p className="text-[16px]">
+                založena 11. ledna 1920 v chrámu sv.&nbsp;Mikuláše v Praze
+              </p>
+            </div>
+            <h1 className="text-[clamp(50px,8.4vw,112px)] font-semibold leading-[0.96] tracking-[-0.025em] mb-8">
+              Víra, která
+              <br />
+              se nebojí
+              <br />
+              otázek.
+            </h1>
+            <p className="text-[19px] leading-[1.6] max-w-[34em] mb-9">
+              Jsme otevření všem – těm, kdo hledají společenství, kdo si kladou
+              otázky, i těm, kdo si zatím nejsou jistí vůbec ničím.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
+              <a href="#bohosluzba" className="tlacitko tlacitko-bile">
+                Jak vypadá bohoslužba
+              </a>
+              <a href="#otazky" className="odkaz">
+                Časté otázky
+              </a>
+            </div>
           </div>
-
-          <h1 className="font-lora text-[clamp(40px,5.5vw,68px)] font-bold leading-[1.08] tracking-tight mb-6">
-            Víra, která
-            <br />
-            se <em className="italic text-brick">nebojí</em>
-            <br />
-            otázek.
-          </h1>
-
-          <p className="text-[17px] font-light leading-[1.75] text-text-muted max-w-[460px] mb-9">
-            Husitská církev je otevřená všem – těm, kdo hledají společenství, kdo
-            si kladou otázky, i těm, kdo si zatím nejsou jistí vůbec ničím.
-          </p>
-
-          <div className="flex gap-3 flex-wrap items-center">
-            <a
-              href="#co-jsme"
-              className="bg-brick text-white font-jakarta text-sm font-semibold px-7 py-3.5 rounded-md no-underline inline-block hover:bg-brick-light hover:-translate-y-px transition-all duration-200"
-            >
-              Poznejte nás
-            </a>
-            <a
-              href="#bohosluzba"
-              className="bg-transparent text-text-muted font-jakarta text-sm font-medium px-7 py-3.5 border-[1.5px] border-border-strong rounded-md no-underline inline-block hover:border-brick hover:text-brick transition-all duration-200"
-            >
-              Jak vypadá bohoslužba
-            </a>
-          </div>
+          {/* Kalich stojí na spodní hraně červené plochy jako na stole. */}
+          <Kalich className="self-end justify-self-center w-[210px] md:w-[270px] lg:w-[372px] h-auto" />
         </div>
+      </div>
 
-        <div>
-          <p className="text-[11px] font-semibold tracking-[0.15em] uppercase text-brick mb-6">
-            Čím se lišíme
-          </p>
-          <ul className="list-none space-y-5">
-            {odlisnosti.map((o) => (
-              <li key={o.co} className="border-l-2 border-brick/25 pl-5">
-                <p className="font-lora text-[17px] font-semibold leading-[1.3] mb-1">
-                  {o.co}
-                </p>
-                <p className="text-[13px] font-light leading-[1.65] text-text-muted">
-                  {o.detail}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="obsah py-12 lg:py-16">
+        <h2 className="sr-only">Čím se lišíme</h2>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-9">
+          {odlisnosti.map((o) => (
+            <li key={o.co}>
+              <h3 className="podnadpis text-cervena mb-2">{o.co}</h3>
+              <p className="text-[16px] text-tlumena">{o.detail}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

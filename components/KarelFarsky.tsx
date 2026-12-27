@@ -1,5 +1,4 @@
 import Image from "next/image";
-import FadeUp from "./FadeUp";
 
 const timeline = [
   {
@@ -31,72 +30,48 @@ const timeline = [
 
 export default function KarelFarsky() {
   return (
-    <section className="py-[100px] px-6 md:px-12 bg-off-white" id="farsky">
-      <div className="max-w-[820px]">
-        <FadeUp>
-          <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-brick mb-5 before:content-[''] before:w-5 before:h-0.5 before:bg-brick before:rounded-sm">
-            Příběh vzniku
-          </div>
-        </FadeUp>
-
-        <FadeUp>
-          <h2 className="font-lora text-[clamp(34px,4.5vw,58px)] font-bold leading-[1.12] mb-4">
-            Muž, který řekl
-            <br />
-            <em className="italic text-brick">ne – ale jinak.</em>
-          </h2>
-        </FadeUp>
-        <FadeUp>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-[44px] h-[44px] rounded-full overflow-hidden shrink-0 ring-1 ring-sage/30">
+    <section className="sekce bg-ruzova" id="farsky">
+      <div className="obsah grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-14 lg:gap-20 items-start">
+        <div className="lg:sticky lg:top-[108px]">
+          <h2 className="nadpis mb-8">Muž, který řekl ne – ale jinak.</h2>
+          <div className="flex items-end gap-6 mb-8">
+            {/* Předloha má jen 125×176 px, proto portrét zůstává malý. */}
+            <div className="w-[132px] h-[172px] shrink-0 overflow-hidden rounded-t-full bg-cervena">
               <Image
                 src="/karel-farsky.png"
-                alt="Portrét Dr. Karla Farského"
+                alt="Portrét Karla Farského"
                 width={125}
                 height={176}
-                className="w-full h-full object-cover object-top"
-                style={{
-                  filter: "sepia(1) saturate(1.2) hue-rotate(-10deg) contrast(0.95) brightness(0.95)",
-                  mixBlendMode: "multiply",
-                }}
+                className="w-full h-full object-cover object-top grayscale contrast-125 brightness-125 mix-blend-multiply"
               />
             </div>
-            <p className="text-sm font-medium text-sage tracking-[0.05em]">
-              Dr. Karel Farský · 1880–1927 · první biskup-patriarcha
+            <p className="font-nadpis text-[18px] leading-[1.4]">
+              <span className="block font-semibold">Dr. Karel Farský</span>
+              1880–1927
+              <br />
+              první biskup-patriarcha
             </p>
           </div>
-        </FadeUp>
-        <FadeUp>
-          <p className="text-[17px] font-light leading-[1.8] text-text-muted max-w-[620px] mb-14">
+          <p className="max-w-[34em]">
             Karel Farský nebyl rebelant bez vize. Byl to kněz, učitel a člověk,
             který viděl, že církev ztratila kontakt s lidmi. Nechtěl ji zrušit –
             chtěl ji vrátit lidem.
           </p>
-        </FadeUp>
-
-        <div className="flex flex-col">
-          {timeline.map((item, i) => (
-            <FadeUp key={`${item.year}-${i}`}>
-              <div
-                className={`grid grid-cols-[72px_1fr] gap-7 py-7 border-t border-border ${
-                  i === timeline.length - 1 ? "border-b border-border" : ""
-                }`}
-              >
-                <div className="font-lora text-sm font-semibold text-brick pt-[3px]">
-                  {item.year}
-                </div>
-                <div>
-                  <h4 className="font-lora text-[19px] font-semibold mb-2">
-                    {item.title}
-                  </h4>
-                  <p className="text-sm font-light leading-[1.8] text-text-muted">
-                    {item.text}
-                  </p>
-                </div>
-              </div>
-            </FadeUp>
-          ))}
         </div>
+
+        <ol className="space-y-11">
+          {timeline.map((item) => (
+            <li key={item.year} className="grid grid-cols-1 sm:grid-cols-[176px_1fr] gap-x-8 gap-y-1">
+              <p className="font-nadpis text-[23px] font-semibold leading-[1.25] text-cervena">
+                {item.year}
+              </p>
+              <div>
+                <h3 className="podnadpis mb-2">{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import MarqueeBand from "@/components/MarqueeBand";
 import WhoWeAre from "@/components/WhoWeAre";
 import KarelFarsky from "@/components/KarelFarsky";
 import Quote from "@/components/Quote";
@@ -18,7 +17,6 @@ export default function Home() {
     <>
       <Nav />
       <Hero />
-      <MarqueeBand />
       <WhoWeAre />
       <KarelFarsky />
       <Quote />

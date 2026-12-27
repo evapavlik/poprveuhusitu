@@ -109,7 +109,7 @@ const sections: {
         text: "Lidé povstanou. Modlitba, kterou naučil své učedníky Ježíš Kristus. Sjednocuje křesťany po celém světě.",
         note: "vstává se",
         tip: 'Otčenáš = Modlitba Páně. Začíná slovy „Otče náš, který jsi v nebesích…" Text najdete ve zpěvníku.',
-        link: { href: "/otcenas", label: "Prozkoumat výklad Otčenáše →" },
+        link: { href: "/otcenas", label: "Prozkoumat výklad Otčenáše" },
       },
     ],
   },
@@ -143,136 +143,80 @@ const sections: {
 ];
 
 export default function PruvodcePage() {
-  let stepNum = 0;
-
   return (
-    <main className="min-h-screen bg-off-white">
-      {/* Header */}
-      <header className="px-5 pt-12 pb-8 max-w-[540px] mx-auto">
-        <Link
-          href="/"
-          className="text-[11px] font-semibold tracking-[0.15em] uppercase text-brick no-underline hover:text-brick-light transition-colors"
-        >
-          ← Zpět na hlavní stránku
-        </Link>
-
-        <h1 className="font-lora text-[clamp(28px,5vw,40px)] font-bold leading-[1.2] mt-8 mb-4">
-          Průvodce
-          <br />
-          <em className="italic text-brick">bohoslužbou.</em>
-        </h1>
-
-        <p className="text-[15px] font-light leading-[1.8] text-text-muted mb-6">
-          Bohoslužba má svůj vnitřní příběh. Začíná ztišením
-          a pohledem do sebe, pokračuje nasloucháním textům z Bible
-          a kázání, a vrcholí společným přijímáním.
-        </p>
-
-        <div className="bg-sage-pale border border-sage/15 rounded-xl px-5 py-4">
-          <p className="text-[13px] leading-[1.75] text-sage font-medium">
-            💡 Zpěvník máte k dispozici v lavici nebo u vchodu. Text celé bohoslužby
+    <main>
+      <header className="bg-cervena text-bila">
+        <div className="px-6 pt-8 pb-12 max-w-[640px] mx-auto">
+          <Link href="/" className="odkaz">
+            Zpět na úvod
+          </Link>
+          <h1 className="text-[clamp(44px,11vw,76px)] font-semibold leading-[0.98] tracking-[-0.02em] mt-10 mb-6">
+            Průvodce bohoslužbou
+          </h1>
+          <p className="text-[18px] mb-5">
+            Bohoslužba má svůj vnitřní příběh. Začíná ztišením
+            a pohledem do sebe, pokračuje nasloucháním textům z Bible
+            a kázání, a vrcholí společným přijímáním.
+          </p>
+          <p className="text-[18px]">
+            Zpěvník máte k dispozici v lavici nebo u vchodu. Text celé bohoslužby
             s odpověďmi najdete od strany 633. Nemusíte se aktivně zapojovat – stačí být.
           </p>
         </div>
       </header>
 
-      {/* Sections */}
-      <section className="px-5 pb-8 max-w-[540px] mx-auto">
-        <div className="space-y-6">
-          {sections.map((section) => (
-            <div key={section.name}>
-              {/* Section header */}
-              <div className="flex items-baseline gap-3 mb-3 px-1">
-                <h2 className="font-lora text-[13px] font-semibold text-brick">
-                  {section.name}
-                </h2>
-                <span className="text-[11px] text-text-muted/50 font-light">
-                  {section.desc}
-                </span>
-              </div>
+      {sections.map((section, i) => (
+        <section key={section.name} className={i % 2 ? "bg-ruzova" : "bg-bila"}>
+          <div className="px-6 py-12 max-w-[640px] mx-auto">
+            <h2 className="text-[34px] font-semibold leading-[1.1] text-cervena">
+              {section.name}
+            </h2>
+            <p className="font-nadpis text-[18px] mb-8">{section.desc}</p>
 
-              {/* Steps */}
-              <div className="space-y-3">
-                {section.steps.map((step) => {
-                  stepNum++;
-                  const num = String(stepNum).padStart(2, "0");
-                  return (
-                    <div
-                      key={step.title}
-                      className="bg-white border border-border rounded-xl px-5 py-5"
-                    >
-                      <div className="flex items-start gap-4">
-                        <span className="font-cormorant text-[32px] font-semibold text-brick/20 leading-none shrink-0 mt-0.5">
-                          {num}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2 mb-1.5">
-                            <h3 className="font-lora text-[15px] font-semibold">
-                              {step.title}
-                            </h3>
-                            {step.note && (
-                              <span className="text-[10px] font-semibold tracking-[0.1em] uppercase text-sage bg-sage-pale px-2 py-0.5 rounded-full shrink-0">
-                                {step.note}
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-[13px] font-light leading-[1.75] text-text-muted">
-                            {step.text}
-                          </p>
-                          {step.tip && (
-                            <div className="mt-3 bg-brick-pale/50 rounded-lg px-3.5 py-2.5 flex items-start gap-2">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-brick/40 shrink-0 mt-0.5">
-                                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
-                                <path d="M9 18h6" />
-                                <path d="M10 22h4" />
-                              </svg>
-                              <p className="text-[12px] leading-[1.7] text-text-muted/80 italic">
-                                {step.tip}
-                              </p>
-                            </div>
-                          )}
-                          {step.link && (
-                            <div className="mt-3">
-                              <Link
-                                href={step.link.href}
-                                className="inline-flex items-center gap-1 text-[13px] font-medium text-brick no-underline hover:text-brick-light transition-colors"
-                              >
-                                {step.link.label}
-                              </Link>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            <ol className="space-y-9">
+              {section.steps.map((step) => (
+                <li key={step.title}>
+                  {/* Kdy vstát je v lavici ta nejhledanější věc, proto plný štítek. */}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
+                    <h3 className="podnadpis">{step.title}</h3>
+                    {step.note && (
+                      <span className="font-nadpis text-[15px] font-medium leading-none bg-vinova text-bila px-3 pt-1.5 pb-2 rounded-full">
+                        {step.note}
+                      </span>
+                    )}
+                  </div>
+                  <p>{step.text}</p>
+                  {step.tip && (
+                    <p className="mt-3 text-[16px] text-tlumena">{step.tip}</p>
+                  )}
+                  {step.link && (
+                    <p className="mt-3">
+                      <Link href={step.link.href} className="odkaz">
+                        {step.link.label}
+                      </Link>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ))}
 
-      {/* Footer */}
-      <footer className="px-5 pt-4 pb-12 max-w-[540px] mx-auto text-center space-y-5">
-        <div className="border-t border-border pt-8">
+      <footer className="bg-vinova text-bila">
+        <div className="px-6 py-14 max-w-[640px] mx-auto space-y-10">
           <FindCongregationButton />
-          <FindCongregationSteps className="mt-8" />
+          <FindCongregationSteps />
+          <p className="text-[15px] text-ruzova">
+            Podle letáku <em>Poprvé na bohoslužbě</em> (pastorační komise ÚR CČSH)
+            a <em>Liturgie CČSH podle patriarchy Karla Farského</em>.
+          </p>
+          <p>
+            <Link href="/" className="odkaz">
+              Zpět na úvod
+            </Link>
+          </p>
         </div>
-
-        <p className="text-[11px] text-text-muted/50 leading-relaxed">
-          Podle letáku{" "}
-          <em>Poprvé na bohoslužbě</em> (pastorační komise ÚR CČSH)
-          <br />
-          a{" "}
-          <em>Liturgie CČSH podle patriarchy Karla Farského</em>
-        </p>
-
-        <Link
-          href="/"
-          className="text-[12px] text-brick font-medium no-underline hover:text-brick-light transition-colors"
-        >
-          Zpět na úvod
-        </Link>
       </footer>
     </main>
   );

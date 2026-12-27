@@ -1,4 +1,3 @@
-import FadeUp from "./FadeUp";
 import Link from "next/link";
 
 const themes = [
@@ -22,77 +21,40 @@ const themes = [
 
 export default function Contemporary() {
   return (
-    <section className="py-[100px] px-6 md:px-12 bg-white" id="dnes">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-start">
-        <div>
-          <FadeUp>
-            <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-brick mb-5 before:content-[''] before:w-5 before:h-0.5 before:bg-brick before:rounded-sm">
-              Proč dnes
-            </div>
-          </FadeUp>
-          <FadeUp>
-            <h2 className="font-lora text-[clamp(30px,3.5vw,46px)] font-bold leading-[1.2] mb-6">
-              Farského slova zní
-              <br />
-              i v roce <em className="italic text-brick">2026.</em>
-            </h2>
-          </FadeUp>
-          <FadeUp>
-            <p className="text-base font-light leading-[1.85] text-text-muted mb-4">
+    <section className="sekce bg-ruzova" id="dnes">
+      <div className="obsah">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-20 gap-y-8 items-start mb-14 lg:mb-20">
+          <h2 className="nadpis">Farského slova platí i po sto letech.</h2>
+          <div className="space-y-5 max-w-[38em]">
+            <p>
               Farský psal o korupci, která rozkládá společnost. O stranickém
               kompromisnictví. O odpuštění jako radikálním činu. O solidaritě, která nesmí
               být jen rétorika. Čteme ho dnes – a je to jako číst dnešní noviny, jen s
               nadějí navíc.
             </p>
-          </FadeUp>
-          <FadeUp>
-            <p className="text-base font-light leading-[1.85] text-text-muted mb-6">
+            <p>
               Husitská církev vždy věřila, že křesťanství není útočiště před světem. Je to
               výzva žít ve světě jinak.
             </p>
-          </FadeUp>
-          <FadeUp>
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="#kontakt"
-                className="bg-brick text-white font-jakarta text-sm font-semibold px-8 py-4 rounded-md no-underline inline-block hover:bg-brick-light hover:-translate-y-px transition-all duration-200"
-              >
-                Přijďte se podívat
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-5 pt-3">
+              <a href="#kontakt" className="tlacitko">
+                Přij<span className="tracking-[0.07em]">ď</span>te se podívat
               </a>
-              <Link
-                href="/kralovstvi-bozi"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-sage no-underline hover:text-sage/80 transition-colors"
-              >
+              <Link href="/kralovstvi-bozi" className="odkaz">
                 Jak a proč církev vznikla
-                <span aria-hidden="true">→</span>
               </Link>
             </div>
-          </FadeUp>
+          </div>
         </div>
 
-        <FadeUp>
-          <div className="bg-sage-pale rounded-2xl p-10">
-            {themes.map((theme, i) => (
-              <div
-                key={theme.title}
-                className={`py-5 ${
-                  i === 0 ? "pt-0" : ""
-                } ${
-                  i === themes.length - 1
-                    ? "pb-0"
-                    : "border-b border-sage/15"
-                }`}
-              >
-                <h4 className="font-lora text-[17px] font-semibold text-sage mb-1.5">
-                  {theme.title}
-                </h4>
-                <p className="text-sm font-light leading-[1.75] text-text-muted">
-                  {theme.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </FadeUp>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-20 gap-y-10">
+          {themes.map((theme) => (
+            <li key={theme.title}>
+              <h3 className="podnadpis mb-2">{theme.title}</h3>
+              <p className="max-w-[38em]">{theme.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -60,54 +60,57 @@ https://www.ccshpraha.cz/karel-farsky.html  # biografie, teologie, citáty
 
 ## Design systém
 
+Vizuál vychází z **obloučkového stylu (rondokubismu)** kolem roku 1920, kdy církev vznikla: půlkruhy, pásy, velké plochy barvy. Záměrně se vyhýbá šablonovitému „AI“ vzhledu.
+
 ### Barvy
 ```css
---red:        #c41e1e;   /* hlavní akcent — přesná červená z loga CČSH */
---red-hover:  #d63030;   /* hover stav */
---red-pale:   #fdf0f0;   /* světlé pozadí, karty */
---sage:       #4a7c6f;   /* doplňková — naděje, příroda, citáty */
---sage-pale:  #eaf3f1;   /* světlé pozadí sekcí */
---off-white:  #faf8f5;   /* alternativní pozadí sekcí */
---cream:      #f4f0ea;   /* další střídání */
---text:       #1f1a16;   /* hlavní text */
---text-muted: #6b6259;   /* popisný text, perex */
---border:     #e8e0d5;   /* oddělovače */
+--bila:          #ffffff;  /* základní pozadí */
+--cervena:       #c41e1e;  /* přesná červená z loga CČSH – neměnit */
+--cervena-tmava: #a01616;  /* hover */
+--vinova:        #4a0e1b;  /* text a tmavé plochy */
+--ruzova:        #f6d9d3;  /* světlé plochy, text na vínové */
+--tlumena:       #6d434c;  /* vedlejší text */
 ```
+Na růžové smí být červený jen velký text (kontrast 4,4 : 1).
 
 ### Typografie
 ```
-Nadpisy (h1–h3):    Lora — serif, teplá, čitelná (Google Fonts)
-Perex / UI text:    Plus Jakarta Sans — moderní, přívětivý (Google Fonts)
-Speciální citáty:   Cormorant Garamond — italika pro velké citáty (Google Fonts)
+Nadpisy, navigace, tlačítka:  Jost – geometrické, meziválečný charakter
+Běžný text a citáty:          Literata – knižní, dobrá diakritika
 ```
+Text má 16 px a víc, řez normal (ne light).
 
 ### Vizuální principy
-- **Světlé pozadí** — žádné dramatické tmavé sekce (výjimka: citátová sekce může být v sage zelené)
-- **Zaoblené rohy** na kartách (border-radius: 12px)
-- **Jemné stíny** při hover, ne při klidovém stavu
-- **Animace fade-up** při scrollování pomocí IntersectionObserver
-- **Marquee band** pod hero sekcí — živá červená, klíčová slova v pohybu
-- Inspirace vizuálem: https://www.praya.app/farnost.html (struktura, ne barvy)
+- **Hlavní motiv:** kalich z půlkruhů v hero (`Kalich.tsx`) a arkáda pěti oblouků (`Arkada.tsx`). Ostatní sekce zůstávají klidné.
+- Kalich je **vlastní kresba, ne logo církve** – web není oficiální
+- Sekce odlišuje **plná barva pozadí**, ne karty a rámečky
+- Jediný samovolný pohyb: chléb v hero při načtení. Respektuje `prefers-reduced-motion`.
+
+### Čemu se vyhnout
+- krémové pozadí, šalvějová, přechody, stíny
+- jedno slovo v nadpisu kurzívou nebo jinou barvou
+- verzálkové štítky nad nadpisy, tečky „·“ mezi údaji, šipky „→“ v odkazech
+- mřížky stejných zaoblených karet s ikonkou, číslování 01/02/03
+- animace sekcí při scrollování, běžící pás
 
 ---
 
 ## Struktura stránky — sekce v pořadí
 
 ### 1. `<nav>` — Navigace
-- Fixní, bílá s backdrop-filter blur
-- Logo: „Husitská církev · CČSH" v Loře, červená
+- Fixní, bílá
+- Logo: malý kalich + **„Poprvé u husitů"** — lišta pojmenuje **web**, ne církev
 - Odkazy: Kdo jsme / Karel Farský / Bohoslužba / Dnes / Kontakt
 
 ### 2. `<hero>` — Hero sekce
-- Tag badge: „Církev československá husitská"
+- Datace nad nadpisem: „Církev československá husitská" + „založena 11. ledna 1920 v chrámu sv. Mikuláše v Praze"
 - H1: „Víra, která se nebojí otázek."
 - Perex: krátký, přívětivý, pro hledající
-- CTA tlačítka: „Poznejte nás" (primary) + „Jak vypadá bohoslužba" (ghost)
-- Pozadí: off-white s jemnými radiálními gradienty (červená + sage)
+- CTA: **jedno** tlačítko „Jak vypadá bohoslužba" (→ `#bohosluzba`) + textový odkaz „Časté otázky" (→ `#otazky`)
+- ⚠️ Žádný badge s tečkou ani dvojice „plné + obrysové tlačítko". Odkaz v hero nesmí mířit na sekci hned pod hero.
+- Červená plocha s velkým kalichem, pod ní na bílé čtyři odlišnosti
 
-### 3. Marquee band
-- Červené pozadí, bílý text
-- Obsah: Otevřenost · Bohoslužba v češtině od roku 1920 · Jan Hus · Karel Farský · Přijímání pro všechny pokřtěné · Česká reformace
+### 3. (zrušeno – běžící pás)
 
 ### 4. `#co-jsme` — Kdo jsme (2 sloupce)
 - **Vlevo:** H2 + 2 odstavce o identitě církve
@@ -123,17 +126,17 @@ Speciální citáty:   Cormorant Garamond — italika pro velké citáty (Google
 - **Timeline:** Velikonoce 1919 / Vánoce 1919 / 1920 / 1922 / 1924
 
 ### 6. Citátová sekce
-- Sage zelené pozadí
-- Velký italický citát Farského v Cormorant Garamond
-- Aktuální citát: „Člověk není na světě, aby činil zlé, nýbrž aby žil pro dobro, a tak plnil věčný zákon Boží, řídící vesmír."
+- Vínové pozadí
+- Velký citát Farského v Literatě
+- Aktuální citát: „Člověk není na světě, aby páchal zlo, nýbrž aby žil dobru, a tak naplnil věčný zákon Boží, vládnoucí vesmírem."
 - ✅ **Zdroj ověřen:** Karel Farský, *Postila* (1922), s. 70
 
-### 7. `#bohosluzba` — Co vás čeká poprvé (4 karty)
-- 4 karty: neformální atmosféra / kázání v živém jazyce / přijímání otevřené všem / nemusíte se zapojovat
+### 7. `#bohosluzba` — Co vás čeká poprvé (4 položky)
+- 4 položky: neformální atmosféra / kázání v živém jazyce / přijímání otevřené všem / nemusíte se zapojovat
 
 ### 8. `#dnes` — Proč dnes (2 sloupce)
 - **Vlevo:** text o současnosti Farského myšlenek
-- **Vpravo:** 4 témata v sage-pale boxu:
+- **Vpravo:** 4 témata:
   - Pravda jako odvaha
   - Odpuštění ve třech krocích
   - Víra a věda společně
@@ -144,19 +147,19 @@ Speciální citáty:   Cormorant Garamond — italika pro velké citáty (Google
 
 ### 10. FAQ — Časté otázky (accordion)
 - 6 otázek pro hledající (víra, oblečení, děti, čas, komunita, zapojení)
-- Bílé pozadí, accordion s animací
+- Růžové pozadí, accordion
 
-### 11. Životní události (4 karty)
-- Sage-pale pozadí, SVG ikony v sage barvě
-- 4 karty: křest / svatba / pohřeb / rozhovor s farářem
+### 11. Životní události (4 položky)
+- Vínové pozadí
+- 4 položky: křest / svatba / pohřeb / rozhovor s farářem
 
 ### 12. `#kontakt` — CTA sekce
-- Brick-pale pozadí
+- Červené pozadí, vyhledávač nejbližších sborů
 - H2 + perex + tlačítko → ccsh.cz („Najít sbor blízko vás")
 
 ### 13. Footer
-- Tmavý, jednoduchý
-- Logo text „Husitská církev · CČSH"
+- Vínový, s řadou obloučků na horní hraně
+- Logo text „Poprvé u husitů" — stejné jméno jako v liště
 - Disclaimer: „Soukromý projekt · Není oficiální stránkou CČSH" (odkaz na ccsh.cz)
 - ⚠️ **Žádné ®, ©, ani adresa sídla** — tohle je soukromá iniciativa, ne oficiální web
 
@@ -167,7 +170,7 @@ Speciální citáty:   Cormorant Garamond — italika pro velké citáty (Google
 ```
 Framework:    Next.js 14+ (App Router)
 Styling:      Tailwind CSS + CSS proměnné pro barvy
-Fonty:        next/font s Google Fonts (Lora, Plus Jakarta Sans, Cormorant Garamond)
+Fonty:        next/font s Google Fonts (Jost, Literata)
 Deployment:   Vercel
 CMS:          (volitelně v další fázi) Sanity.io nebo Contentful
 ```
@@ -177,22 +180,23 @@ CMS:          (volitelně v další fázi) Sanity.io nebo Contentful
 app/
   page.tsx              # hlavní landing page — řadí všechny sekce
   layout.tsx            # fonty, metadata
-  globals.css           # CSS proměnné, base styles, marquee animace
+  globals.css           # CSS proměnné, sdílené třídy (.obsah, .sekce, .nadpis, .tlacitko)
 components/
   Nav.tsx               # fixní navigace
   Hero.tsx              # hero sekce s CTA
-  MarqueeBand.tsx       # červený marquee pás
+  Kalich.tsx            # kalich z půlkruhů (hero, logo)
+  Arkada.tsx            # pět ilustrovaných oblouků pro průběh bohoslužby
+  Ctenar.tsx            # společná čtečka pro /otcenas a /kralovstvi-bozi
   WhoWeAre.tsx          # identita církve (2 sloupce + pilíře)
   KarelFarsky.tsx       # příběh vzniku + timeline
-  Quote.tsx             # citátová sekce (sage pozadí)
-  FirstVisit.tsx        # co vás čeká poprvé (4 karty)
+  Quote.tsx             # citátová sekce (vínové pozadí)
+  FirstVisit.tsx        # co vás čeká poprvé (4 položky)
   Contemporary.tsx      # proč dnes (2 sloupce + témata)
   ServiceGuide.tsx      # průvodce bohoslužbou (4 kroky)
   FAQ.tsx               # časté otázky (accordion)
-  LifeEvents.tsx        # životní události (4 karty)
+  LifeEvents.tsx        # životní události (4 položky)
   CtaSection.tsx        # závěrečné CTA
   Footer.tsx            # patička
-  FadeUp.tsx            # animační wrapper (IntersectionObserver)
 public/
   farsky-portrait.webp  # portrét Karla Farského (stylizovaný CSS filtry)
 CLAUDE.md               # tento soubor
@@ -212,6 +216,25 @@ CLAUDE.md               # tento soubor
 | souputníci | spojenci / společně |
 | nekáře | nebude kárat |
 | blahoslavenství (bez kontextu) | konkrétní popis čtení |
+
+### Název církve na první obrazovce — ZÁVAZNÉ
+
+Plný název církve stojí na úvodní obrazovce **právě jednou**, a to v dataci
+nad nadpisem. Dřív byl třikrát: v liště, v dataci a potřetí v perexu
+(„Husitská církev je otevřená všem…"). Každý slot má jinou práci:
+
+| Slot | Text | Co dělá |
+|---|---|---|
+| Lišta | Poprvé u husitů | říká, na jakém webu jsem |
+| Datace | Církev československá husitská | říká, o jaké církvi je řeč |
+| Perex | „Jsme otevření všem…" | mluví ke čtenáři, nepředstavuje se znovu |
+
+Web se jmenuje **Poprvé u husitů** (podle domény). Není to církev a v liště se
+za ni nevydává — patička říká, že oficiální stránkou CČSH není. `siteName`
+v OG metadatech je „Poprvé u husitů", `<title>` úvodní stránky je
+„Poprvé u husitů – Církev československá husitská" — obsahuje obě jména,
+takže záložka prohlížeče i výsledek ve vyhledávání říkají totéž, co je
+vidět v liště. Podstránky si drží vlastní titulky podle tématu.
 
 ### Jazyková pravidla
 - **Žádné archaismy** — text musí být srozumitelný pro člověka, který nikdy nebyl v kostele
