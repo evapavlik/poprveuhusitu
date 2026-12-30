@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NapisteMiOdkaz } from "@/components/NapisteMi";
 import Link from "next/link";
 import {
   FindCongregationButton,
@@ -210,6 +211,9 @@ export default function PruvodcePage() {
           <p className="text-[15px] text-ruzova">
             Podle letáku <em>Poprvé na bohoslužbě</em> (pastorační komise ÚR CČSH)
             a <em>Liturgie CČSH podle patriarchy Karla Farského</em>.
+          </p>
+          <p>
+            <NapisteMiOdkaz />
           </p>
           <p>
             <Link href="/" className="odkaz">

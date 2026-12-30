@@ -20,7 +20,7 @@ export default function AboutProject() {
             mluví k těm, kdo už věří. Tato stránka se snaží mluvit k těm,
             kdo teprve zvažují, jestli se přijít podívat.
           </p>
-          <p className="font-nadpis font-semibold text-[19px]">Eva Pavlíková</p>
+          <p className="font-nadpis font-semibold text-[19px]">Eva Debora Pavlíková</p>
         </div>
       </div>
     </section>

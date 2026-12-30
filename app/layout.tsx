@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Jost, Literata } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import NapisteMi from "@/components/NapisteMi";
 import "./globals.css";
 
 const jost = Jost({
@@ -49,6 +50,7 @@ export default function RootLayout({
     >
       <body className="antialiased overflow-x-hidden">
         {children}
+        <NapisteMi />
         <Analytics />
       </body>
     </html>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { vzdalenostKm, type Sbor } from "@/lib/sbory";
 import type { SborDetail } from "@/lib/sborDetail";
 import { FindCongregationLink, FindCongregationSteps } from "./FindCongregation";
@@ -51,6 +51,15 @@ export default function NearestCongregations() {
   const [stav, setStav] = useState<Stav>({ typ: "vychozi" });
   const [mesto, setMesto] = useState("");
   const sboryCache = useRef<Sbor[] | null>(null);
+  const vysledkyRef = useRef<HTMLDivElement>(null);
+
+  // Výsledky leží až pod formulářem, často mimo obrazovku — po hledání k nim
+  // stránku posunout. Závislost na typu stavu: dotečení detailů už neposouvá.
+  useEffect(() => {
+    if (stav.typ !== "hotovo") return;
+    const klid = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    vysledkyRef.current?.scrollIntoView({ behavior: klid ? "auto" : "smooth", block: "start" });
+  }, [stav.typ]);
 
   // Seznam se stahuje až při první interakci — stránka je jinak čistě textová
   // a nemá důvod tahat 280 záznamů někomu, kdo si jen čte.
@@ -136,149 +145,159 @@ export default function NearestCongregations() {
   }
 
   return (
-    <div className="bg-bila text-vinova rounded-[28px] p-6 sm:p-9">
-      <div>
-        <h3 className="text-[28px] font-semibold leading-[1.15] mb-3">
-          Kde je to k vám nejblíž?
-        </h3>
-        <p className="text-[16px] text-tlumena mb-6">
-          Najdeme tři nejbližší sbory. U každého pak uvidíte adresu, čas nedělní
-          bohoslužby a telefon na faráře nebo farářku.
-        </p>
+    <>
+      <div className="bg-bila text-vinova rounded-[28px] p-6 sm:p-9">
+        <div>
+          <h3 className="text-[28px] font-semibold leading-[1.15] mb-3">
+            Kde je to k vám nejblíž?
+          </h3>
+          <p className="text-[16px] text-tlumena mb-6">
+            Najdeme tři nejbližší sbory. U každého pak uvidíte adresu, čas nedělní
+            bohoslužby a telefon na faráře nebo farářku.
+          </p>
 
-        <button
-          type="button"
-          onClick={pouzijPolohu}
-          disabled={stav.typ === "hledam"}
-          className="tlacitko w-full"
-        >
-          {stav.typ === "hledam" ? "Hledám…" : "Použít moji polohu"}
-        </button>
-
-        <form onSubmit={hledejMesto} className="mt-6">
-          <label
-            htmlFor="mesto"
-            className="block font-nadpis text-[17px] font-medium mb-2"
+          <button
+            type="button"
+            onClick={pouzijPolohu}
+            disabled={stav.typ === "hledam"}
+            className="tlacitko w-full"
           >
-            Nebo napište město
-          </label>
-          <div className="flex gap-2">
-            <input
-              id="mesto"
-              type="text"
-              value={mesto}
-              onChange={(e) => setMesto(e.target.value)}
-              placeholder="např. Kolín"
-              autoComplete="address-level2"
-              className="flex-1 min-w-0 rounded-full border-2 border-vinova px-5 py-2.5 text-[17px] placeholder:text-tlumena"
-            />
-            <button
-              type="submit"
-              disabled={stav.typ === "hledam" || mesto.trim().length < 2}
-              className="tlacitko shrink-0 bg-vinova!"
+            {stav.typ === "hledam" ? "Hledám…" : "Použít moji polohu"}
+          </button>
+
+          <form onSubmit={hledejMesto} className="mt-6">
+            <label
+              htmlFor="mesto"
+              className="block font-nadpis text-[17px] font-medium mb-2"
             >
-              Najít
-            </button>
-          </div>
-        </form>
-
-        {/* Výsledky i chyby ohlašuje čtečka, aniž by se na ně muselo přejít. */}
-        <div aria-live="polite">
-          {stav.typ === "chyba" && (
-            <p className="mt-5 text-[16px] text-cervena">{stav.zprava}</p>
-          )}
-
-          {stav.typ === "hotovo" && stav.sbory.length > 0 && (
-            <div className="mt-9">
-              <p className="podnadpis mb-5">
-                Nejbližší sbory {stav.odkud}
-              </p>
-              <ol className="space-y-7">
-                {stav.sbory.map((s) => (
-                  <li
-                    key={s.detailUrl}
-                    className="border-t-2 border-ruzova pt-5"
-                  >
-                    <div className="flex items-baseline justify-between gap-3 mb-1">
-                      <span className="font-nadpis text-[20px] font-semibold leading-tight">
-                        {s.nazev}
-                      </span>
-                      <span className="shrink-0 font-nadpis text-[17px] font-medium text-cervena">
-                        {formatVzdalenost(s.km)}
-                      </span>
-                    </div>
-                    <p className="text-[16px] text-tlumena">
-                      {s.ulice}
-                      {s.ulice && s.mesto ? ", " : ""}
-                      {s.mesto}
-                    </p>
-
-                    {s.detail?.bohosluzby && (
-                      <p className="mt-2 text-[16px]">
-                        <span className="font-semibold">Bohoslužby: </span>
-                        {zkratBohosluzby(s.detail.bohosluzby)}
-                      </p>
-                    )}
-
-                    {s.detail?.duchovni && (
-                      <div className="mt-3 flex items-center gap-2.5">
-                        {s.detail.duchovni.fotoUrl && (
-                          /* Bez ořezu. Předlohy mají různý poměr stran (0,62 až
-                             0,78) a každý výřez některé z nich usekl bradu nebo
-                             temeno — pevná výška a volná šířka je nechá být. */
-                          <Image
-                            src={s.detail.duchovni.fotoUrl}
-                            alt=""
-                            width={600}
-                            height={867}
-                            /* aspectRatio: auto — jinak by prohlížeč držel poměr
-                               z atributů výše a všechny fotky by srovnal na jeden. */
-                            style={{ aspectRatio: "auto" }}
-                            className="h-16 w-auto shrink-0"
-                          />
-                        )}
-                        <span className="text-[16px] leading-[1.4] text-tlumena">
-                          <span className="font-semibold text-vinova">
-                            {s.detail.duchovni.jmeno}
-                          </span>
-                          <span className="block text-[15px]">
-                            {s.detail.duchovni.role}
-                          </span>
-                        </span>
-                      </div>
-                    )}
-
-                    <a
-                      href={s.detailUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="odkaz mt-3 inline-block text-cervena"
-                    >
-                      Kontakt a mapa
-                    </a>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-7 text-[15px] text-tlumena">
-                Vzdálenost je vzdušnou čarou. Uvedená adresa je kontaktní –
-                bohoslužba někdy bývá jinde ve městě. Údaje i fotografie
-                pocházejí z oficiálního adresáře CČSH.
-              </p>
+              Nebo napište město
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="mesto"
+                type="text"
+                value={mesto}
+                onChange={(e) => setMesto(e.target.value)}
+                placeholder="např. Kolín"
+                autoComplete="address-level2"
+                className="flex-1 min-w-0 rounded-full border-2 border-vinova px-5 py-2.5 text-[17px] placeholder:text-tlumena"
+              />
+              <button
+                type="submit"
+                disabled={stav.typ === "hledam" || mesto.trim().length < 2}
+                className="tlacitko shrink-0 bg-vinova!"
+              >
+                Najít
+              </button>
             </div>
-          )}
+          </form>
+
+          {/* Chyby ohlašuje čtečka, aniž by se na ně muselo přejít. */}
+          <div aria-live="polite">
+            {stav.typ === "chyba" && (
+              <p className="mt-5 text-[16px] text-cervena">{stav.zprava}</p>
+            )}
+          </div>
         </div>
+
+        {/* Ruční cesta zůstává — pro toho, komu hledání nevyjde nebo mu nevěří. */}
+        <details className="mt-7">
+          <summary className="cursor-pointer font-nadpis text-[17px] font-medium">
+            Raději si projdu celý seznam sám
+          </summary>
+          <FindCongregationSteps className="mt-4" />
+          <div className="mt-4">
+            <FindCongregationLink>Otevřít adresář sborů</FindCongregationLink>
+          </div>
+        </details>
       </div>
 
-      {/* Ruční cesta zůstává — pro toho, komu hledání nevyjde nebo mu nevěří. */}
-      <details className="mt-7">
-        <summary className="cursor-pointer font-nadpis text-[17px] font-medium">
-          Raději si projdu celý seznam sám
-        </summary>
-        <FindCongregationSteps className="mt-4" />
-        <div className="mt-4">
-          <FindCongregationLink>Otevřít adresář sborů</FindCongregationLink>
-        </div>
-      </details>
-    </div>
+      {/* Výsledky jdou přes oba sloupce mřížky v CtaSection. Obal zůstává
+          v DOM i prázdný, aby čtečka změnu ohlásila; sr-only ho vyjme z mřížky. */}
+      <div
+        ref={vysledkyRef}
+        aria-live="polite"
+        className={stav.typ === "hotovo" ? "lg:col-span-2 scroll-mt-24" : "sr-only"}
+      >
+        {stav.typ === "hotovo" && stav.sbory.length > 0 && (
+          <div className="bg-bila text-vinova rounded-[28px] p-6 sm:p-9">
+            <p className="podnadpis mb-5">
+              Nejbližší sbory {stav.odkud}
+            </p>
+            <ol className="grid grid-cols-1 lg:grid-cols-3 gap-x-10 gap-y-7">
+              {stav.sbory.map((s) => (
+                <li
+                  key={s.detailUrl}
+                  className="border-t-2 border-ruzova pt-5"
+                >
+                  <div className="flex items-baseline justify-between gap-3 mb-1">
+                    <span className="font-nadpis text-[20px] font-semibold leading-tight">
+                      {s.nazev}
+                    </span>
+                    <span className="shrink-0 font-nadpis text-[17px] font-medium text-cervena">
+                      {formatVzdalenost(s.km)}
+                    </span>
+                  </div>
+                  <p className="text-[16px] text-tlumena">
+                    {s.ulice}
+                    {s.ulice && s.mesto ? ", " : ""}
+                    {s.mesto}
+                  </p>
+
+                  {s.detail?.bohosluzby && (
+                    <p className="mt-2 text-[16px]">
+                      <span className="font-semibold">Bohoslužby: </span>
+                      {zkratBohosluzby(s.detail.bohosluzby)}
+                    </p>
+                  )}
+
+                  {s.detail?.duchovni && (
+                    <div className="mt-3 flex items-center gap-2.5">
+                      {s.detail.duchovni.fotoUrl && (
+                        /* Bez ořezu. Předlohy mají různý poměr stran (0,62 až
+                           0,78) a každý výřez některé z nich usekl bradu nebo
+                           temeno — pevná výška a volná šířka je nechá být. */
+                        <Image
+                          src={s.detail.duchovni.fotoUrl}
+                          alt=""
+                          width={600}
+                          height={867}
+                          /* aspectRatio: auto — jinak by prohlížeč držel poměr
+                             z atributů výše a všechny fotky by srovnal na jeden. */
+                          style={{ aspectRatio: "auto" }}
+                          className="h-16 w-auto shrink-0"
+                        />
+                      )}
+                      <span className="text-[16px] leading-[1.4] text-tlumena">
+                        <span className="font-semibold text-vinova">
+                          {s.detail.duchovni.jmeno}
+                        </span>
+                        <span className="block text-[15px]">
+                          {s.detail.duchovni.role}
+                        </span>
+                      </span>
+                    </div>
+                  )}
+
+                  <a
+                    href={s.detailUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="odkaz mt-3 inline-block text-cervena"
+                  >
+                    Kontakt a mapa
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-7 text-[15px] text-tlumena">
+              Vzdálenost je vzdušnou čarou. Uvedená adresa je kontaktní –
+              bohoslužba někdy bývá jinde ve městě. Údaje i fotografie
+              pocházejí z oficiálního adresáře CČSH.
+            </p>
+          </div>
+        )}
+      </div>
+    </>
   );
 }

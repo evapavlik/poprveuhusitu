@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NapisteMiOdkaz } from "./NapisteMi";
 
 const cteni = [
   { href: "/pruvodce", label: "Průvodce bohoslužbou" },
@@ -19,7 +20,7 @@ export default function Footer() {
               Poprvé u husitů
             </p>
             <p>
-              Soukromý projekt Evy Pavlíkové. Není to oficiální stránka{" "}
+              Soukromý projekt Evy Debory Pavlíkové. Není to oficiální stránka{" "}
               <a href="https://www.ccsh.cz" className={linkClass} target="_blank" rel="noopener noreferrer">
                 Církve československé husitské
               </a>
@@ -46,6 +47,9 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li className="text-bila">
+                <NapisteMiOdkaz />
+              </li>
             </ul>
           </nav>
         </div>
