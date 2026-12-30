@@ -20,7 +20,7 @@ const steps = [
   },
   {
     title: "Závěr a oznámení",
-    text: "Závěrečné požehnání a oznámení o dění ve sboru. Pak je prostor na rozhovor. Komunita začíná po bohoslužbě.",
+    text: "Závěrečné požehnání a oznámení, co se ve sboru chystá. Potom si lidé často ještě povídají. Můžete se přidat, nebo v klidu odejít.",
   },
 ];
 
