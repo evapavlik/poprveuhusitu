@@ -1,3 +1,4 @@
+import { MAILTO } from "@/lib/autorka";
 import NearestCongregations from "./NearestCongregations";
 
 export default function CtaSection() {
@@ -19,7 +20,7 @@ export default function CtaSection() {
           <p className="max-w-[34em]">
             Nechcete přijít rovnou?{" "}
             <a
-              href="mailto:eva.pavlik+husiti@gmail.com?subject=Dotaz%20z%20webu%20Poprv%C3%A9%20u%20husit%C5%AF"
+              href={MAILTO}
               className="underline underline-offset-4 decoration-2 hover:decoration-4"
             >
               Napište mi

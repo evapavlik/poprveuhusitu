@@ -3,7 +3,7 @@ import { FindCongregationLink } from "./FindCongregation";
 const events = [
   {
     title: "Křest",
-    text: "Vstup do křesťanského společenství. Křtíme děti i dospělé – po přípravě a rozhovoru s farářem.",
+    text: "Vstup do křesťanského společenství. Křtíme děti i dospělé – po přípravě a rozhovoru s duchovním.",
   },
   {
     title: "Svatba",
@@ -14,7 +14,7 @@ const events = [
     text: "Rozloučení s důstojností a nadějí. Provázíme pozůstalé v nejtěžších chvílích.",
   },
   {
-    title: "Rozhovor s farářem",
+    title: "Rozhovor s duchovním",
     text: "Potřebujete si promluvit? Faráři a farářky CČSH jsou tu pro osobní rozhovor – bez závazků.",
   },
 ];

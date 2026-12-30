@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { FindCongregationLink } from './FindCongregation';
+import { NapisteMiOdkaz } from './NapisteMi';
 
 /** Jedna část díla: prosba Otčenáše nebo kapitola. */
 export type Cast = {
@@ -232,6 +233,9 @@ export default function Ctenar({
               <Link href={dalsiCteni.href} className="odkaz">
                 {dalsiCteni.label}
               </Link>
+            </p>
+            <p>
+              <NapisteMiOdkaz />
             </p>
             <p className="text-[15px] text-ruzova pt-3">{zdroj}</p>
           </div>

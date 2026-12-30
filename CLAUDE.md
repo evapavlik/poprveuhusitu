@@ -151,7 +151,7 @@ Text má 16 px a víc, řez normal (ne light).
 
 ### 11. Životní události (4 položky)
 - Vínové pozadí
-- 4 položky: křest / svatba / pohřeb / rozhovor s farářem
+- 4 položky: křest / svatba / pohřeb / rozhovor s duchovním
 
 ### 12. `#kontakt` — CTA sekce
 - Červené pozadí, vyhledávač nejbližších sborů
@@ -197,7 +197,9 @@ components/
   LifeEvents.tsx        # životní události (4 položky)
   CtaSection.tsx        # závěrečné CTA
   Footer.tsx            # patička
+  NapisteMi.tsx         # záložka „Napište mi“ vpravo a panel s e-mailem (všechny stránky)
 public/
+  eva.webp              # fotka autorky do panelu „Napište mi“
   farsky-portrait.webp  # portrét Karla Farského (stylizovaný CSS filtry)
 CLAUDE.md               # tento soubor
 ```
