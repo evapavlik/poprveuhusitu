@@ -81,7 +81,7 @@ export default function NapisteMi() {
           className="fixed z-110 inset-x-0 bottom-0 max-h-[92dvh] rounded-t-[28px] md:inset-x-auto md:bottom-auto md:right-5 md:top-1/2 md:-translate-y-1/2 md:w-[400px] md:max-h-[calc(100dvh-160px)] md:rounded-[28px] overflow-auto overscroll-contain border-2 border-vinova bg-bila text-vinova p-6 sm:p-7"
         >
           <div className="flex items-center gap-4">
-            <Image src="/eva.webp" alt="" width={64} height={64} className="rounded-full" />
+            <Image src="/eva-debora.webp" alt="" width={64} height={64} className="rounded-full border-2 border-vinova" />
             <p className="flex-1 font-nadpis text-[17px] font-semibold leading-tight">
               {AUTORKA}
             </p>
