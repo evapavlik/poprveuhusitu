@@ -199,7 +199,7 @@ components/
   Footer.tsx            # patička
   NapisteMi.tsx         # záložka „Napište mi“ vpravo a panel s e-mailem (všechny stránky)
 public/
-  eva.webp              # fotka autorky do panelu „Napište mi“
+  eva-debora.webp       # fotka autorky do panelu „Napište mi“
   farsky-portrait.webp  # portrét Karla Farského (stylizovaný CSS filtry)
 CLAUDE.md               # tento soubor
 ```
