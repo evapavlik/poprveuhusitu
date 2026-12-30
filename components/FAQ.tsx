@@ -10,7 +10,11 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Nejsem pokřtěný/á. Můžu vůbec přijít?",
-    a: "Ano. Křest není podmínkou návštěvy – týká se jen přijímání. Když ostatní jdou k přijímání, můžete zůstat sedět, nebo jít s nimi a přijmout požehnání. Obojí je naprosto v pořádku a nikdo to nebude řešit.",
+    a: "Ano. Křest není podmínkou návštěvy – týká se jen přijímání.",
+  },
+  {
+    q: "Co mám dělat při přijímání?",
+    a: "Přijímání je chvíle, kdy lidé jdou dopředu pro kousek chleba namočený ve víně. Přistoupit může každý pokřtěný křesťan, bez ohledu na církev, ale nikdo nemusí. Pokud pokřtění nejste, nebo si vírou nejste jistí, můžete v klidu zůstat sedět, nebo jít dopředu jen pro požehnání. Obojí je v pořádku. Když chcete požehnání, stačí přiložit prst na rty: kněz pozná, že nepřijímáte, a udělá vám křížek na čelo.",
   },
   {
     q: "Co si mám obléct?",
