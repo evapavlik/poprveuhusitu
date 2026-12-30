@@ -51,6 +51,7 @@ export default function NearestCongregations() {
   const [stav, setStav] = useState<Stav>({ typ: "vychozi" });
   const [mesto, setMesto] = useState("");
   const sboryCache = useRef<Sbor[] | null>(null);
+  const detailyCache = useRef<Promise<Record<string, SborDetail>> | null>(null);
   const vysledkyRef = useRef<HTMLDivElement>(null);
 
   // Výsledky leží až pod formulářem, často mimo obrazovku — po hledání k nim
@@ -73,19 +74,51 @@ export default function NearestCongregations() {
     return sbory;
   }
 
+  // Duchovní a časy bohoslužeb všech sborů. Když se nenačtou, vrátí se prázdno
+  // a jednotlivé sbory se dotáhnou zvlášť.
+  function ziskejDetaily(): Promise<Record<string, SborDetail>> {
+    detailyCache.current ??= fetch("/api/detaily")
+      .then((res) => {
+        if (!res.ok) throw new Error("detaily");
+        return res.json();
+      })
+      .then((data: { detaily: Record<string, SborDetail> }) => data.detaily)
+      .catch(() => {
+        detailyCache.current = null;
+        return {};
+      });
+    return detailyCache.current;
+  }
+
+  /** Jakmile člověk s formulářem začne, stáhnout data dřív, než hledání odešle. */
+  function pripravData() {
+    ziskejSbory().catch(() => {});
+    ziskejDetaily();
+  }
+
   async function najdi(pozice: { lat: number; lng: number }, odkud: string) {
     try {
-      const sbory = await ziskejSbory();
+      const [sbory, detaily] = await Promise.all([
+        ziskejSbory(),
+        // Na pomalé spojení nečekat, detaily se pak dotáhnou zálohou níže.
+        Promise.race([
+          ziskejDetaily(),
+          new Promise<Record<string, SborDetail>>((r) => setTimeout(() => r({}), 1500)),
+        ]),
+      ]);
       const nejblizsi: Nalezeny[] = sbory
-        .map((s) => ({ ...s, km: vzdalenostKm(pozice, s) }))
+        .map((s) => ({ ...s, km: vzdalenostKm(pozice, s), detail: detaily[s.oid] }))
         .sort((a, b) => a.km - b.km)
         .slice(0, POCET);
 
-      // Seznam ukázat hned; čas bohoslužby a duchovní dotéct, jak dorazí.
       setStav({ typ: "hotovo", odkud, sbory: nejblizsi });
+      if (nejblizsi.every((s) => s.detail)) return;
+
+      // Záloha: komu detail v připravených datech chybí, tomu se dotáhne zvlášť.
 
       const sDetaily = await Promise.all(
         nejblizsi.map(async (s) => {
+          if (s.detail) return s;
           try {
             const res = await fetch(`/api/sbor?oid=${encodeURIComponent(s.oid)}`);
             return res.ok ? { ...s, detail: (await res.json()) as SborDetail } : s;
@@ -146,7 +179,11 @@ export default function NearestCongregations() {
 
   return (
     <>
-      <div className="bg-bila text-vinova rounded-[28px] p-6 sm:p-9">
+      <div
+        className="bg-bila text-vinova rounded-[28px] p-6 sm:p-9"
+        onFocus={pripravData}
+        onPointerEnter={pripravData}
+      >
         <div>
           <h3 className="text-[28px] font-semibold leading-[1.15] mb-3">
             Kde je to k vám nejblíž?
@@ -262,6 +299,8 @@ export default function NearestCongregations() {
                           alt=""
                           width={600}
                           height={867}
+                          /* Zobrazuje se jen asi 45 px široká. */
+                          sizes="64px"
                           /* aspectRatio: auto — jinak by prohlížeč držel poměr
                              z atributů výše a všechny fotky by srovnal na jeden. */
                           style={{ aspectRatio: "auto" }}
