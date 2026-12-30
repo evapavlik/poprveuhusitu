@@ -5,8 +5,8 @@
  *   obec-detail.html?oid=N   → čas bohoslužby, jméno duchovního, odkaz na jeho záznam
  *   osoba-detail.html?oid=M  → portrét
  *
- * Načítá se jen pro sbory, které se opravdu zobrazí (tři nejbližší), ne pro
- * všech 282. Stejně jako u mapy jde o čtení cizí šablony, ne o API — proto
+ * Všech 282 sborů se připravuje předem v /api/detaily; /api/sbor je záloha pro
+ * ty, které tam chybí. Stejně jako u mapy jde o čtení cizí šablony, ne o API — proto
  * všechno vrací volitelné hodnoty a volající musí počítat s tím, že přijde
  * prázdno.
  */
@@ -83,6 +83,7 @@ async function stahni(url: string): Promise<string | null> {
     const res = await fetch(url, {
       headers: { "User-Agent": UA },
       next: { revalidate: 604800 },
+      signal: AbortSignal.timeout(10000),
     });
     return res.ok ? await res.text() : null;
   } catch {
@@ -104,4 +105,26 @@ export async function nactiDetailSboru(oid: string): Promise<SborDetail> {
   }
 
   return detail;
+}
+
+/** Kolik sborů se čte současně — ať adresář CČSH nezahltíme. */
+const SOUBEZNE = 8;
+
+/** Detaily podle oid. Sbory, u kterých se nic nenašlo, ve výsledku chybí. */
+export async function nactiVsechnyDetaily(
+  oids: string[]
+): Promise<Record<string, SborDetail>> {
+  const detaily: Record<string, SborDetail> = {};
+  const fronta = [...oids];
+
+  await Promise.all(
+    Array.from({ length: SOUBEZNE }, async () => {
+      for (let oid = fronta.shift(); oid; oid = fronta.shift()) {
+        const detail = await nactiDetailSboru(oid);
+        if (detail.bohosluzby || detail.duchovni) detaily[oid] = detail;
+      }
+    })
+  );
+
+  return detaily;
 }
