@@ -43,7 +43,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Děje se něco i mimo bohoslužbu?",
-    a: "Ano. Mnoho sborů pořádá setkání, přednášky, koncerty, programy pro děti nebo dobrovolnické aktivity. Komunita nežije jen v neděli.",
+    a: "Ano. Mnoho sborů pořádá setkání, přednášky, koncerty, programy pro děti nebo dobrovolnické aktivity. Lidé ze sboru se tak potkávají i mimo neděli.",
   },
   {
     q: "Musím se nějak zapojovat?",
