@@ -120,7 +120,7 @@ const sections: {
     steps: [
       {
         title: "Přijímání",
-        text: "K přijímání může přistoupit každý pokřtěný křesťan, bez ohledu na církev. Kněz podává kousek chleba namočený ve víně. Děti a ti, kdo nechtějí přistoupit, dostanou požehnání – křížek na čelo. Pokud pokřtění nejste, můžete klidně zůstat sedět.",
+        text: "K přijímání může přistoupit každý pokřtěný křesťan, bez ohledu na církev. Kněz podává kousek chleba namočený ve víně. Děti a ti, kdo nepřijímají, mohou jít dopředu pro požehnání – křížek na čelo. Stačí přiložit prst na rty a kněz pozná, že nepřijímáte. Pokud pokřtění nejste, můžete jít pro požehnání, nebo klidně zůstat sedět.",
         note: "otevřené všem pokřtěným",
         tip: 'Přijímání „pod obojí" (chléb i víno) je základní znak husitské tradice – od dob Jana Husa. Chlebu se říká hostie; je nekvašený, tenký jako oplatka.',
       },
